@@ -1,0 +1,19 @@
+# Build / temp artifacts
+_parts/
+*.log
+build/
+.dart_tool/
+.gradle/
+.idea/
+*.iml
+local.properties
+*.jks
+key.properties
+
+# Media too large for git (delivered separately)
+*.mp4
+*.apk
+
+# Office temp
+~$*
+keys_local.txt

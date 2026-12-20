@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dijital Yol Arkadaşım — Zeki</title>
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --accent:#f59e0b;--accent2:#fb923c;--bg:#fff8ed;--card:#ffffff;--ink:#1f2937;--muted:#6b7280;
+  --line:#f3e8d4;--good:#10b981;--bad:#ef4444;--warn:#f59e0b;--radius:18px;
+  --shadow:0 10px 30px rgba(31,41,55,.08);
+}
+body[data-mode="orta"]{--accent:#3b82f6;--accent2:#06b6d4;--bg:#eff6ff;--line:#dbeafe}
+body[data-mode="lise"]{--accent:#6366f1;--accent2:#8b5cf6;--bg:#f5f3ff;--line:#e5e1fa}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;transition:background .3s}
+button{font-family:inherit;cursor:pointer;border:none}
+.hidden{display:none!important}
+
+/* ---------- Welcome ---------- */
+#welcome{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.brand-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow);margin-bottom:18px}
+.brand-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+#welcome h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.5px}
+#welcome h1 span{background:linear-gradient(90deg,#f59e0b,#3b82f6,#6366f1);-webkit-background-clip:text;background-clip:text;color:transparent}
+#welcome .sub{max-width:640px;margin:12px auto 6px;color:var(--muted);font-size:15px;line-height:1.6}
+.pillars{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 30px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;width:100%;max-width:860px}
+.mode-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px 20px;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s;box-shadow:var(--shadow)}
+.mode-card:hover{transform:translateY(-4px)}
+.mode-card .face{font-size:44px}
+.mode-card h3{margin:10px 0 4px;font-size:19px}
+.mode-card p{color:var(--muted);font-size:13px;line-height:1.55}
+.mode-card .go{margin-top:14px;display:inline-block;background:var(--mc,#f59e0b);color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:10px}
+.mode-card.mc-mini{--mc:#f59e0b}.mode-card.mc-orta{--mc:#3b82f6}.mode-card.mc-lise{--mc:#6366f1}
+.foot{margin-top:26px;color:var(--muted);font-size:12px}
+
+/* ---------- Level test ---------- */
+#test{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.test-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px;width:100%;max-width:520px}
+.test-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.test-top b{font-size:15px}
+.test-top span{font-size:13px;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .3s}
+.test-q{font-size:19px;font-weight:700;margin-bottom:16px;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;background:#fafafa;border:2px solid var(--line);border-radius:14px;padding:13px 16px;font-size:15px;margin-bottom:10px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.test-result{text-align:center}
+.test-result .big{font-size:52px}
+.test-result h3{margin:10px 0 6px;font-size:22px}
+.test-result p{color:var(--muted);font-size:14px;line-height:1.6}
+.cta{margin-top:18px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:16px;font-weight:700;padding:14px;border-radius:14px}
+.ghost{margin-top:10px;width:100%;background:transparent;color:var(--muted);font-size:13px;padding:10px;border-radius:12px}
+
+
+/* ---------- App shell ---------- */
+#app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .ava{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.topbar .tt{flex:1;line-height:1.2}
+.topbar .tt b{font-size:14px;display:block}
+.topbar .tt span{font-size:11.5px;color:var(--muted)}
+.icon-btn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:16px;display:flex;align-items:center;justify-content:center;position:relative}
+.icon-btn .bubble{position:absolute;top:-4px;right:-4px;background:var(--bad);color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.page{flex:1;padding:16px 16px 90px}
+.banner{border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+.banner.warn{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.banner.bad{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.banner.info{background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe}
+.banner.good{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h4{font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.row{display:flex;gap:10px;align-items:center}
+.spread{justify-content:space-between}
+.muted{color:var(--muted)}.small{font-size:12px}.b{font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent)}
+.pill-btn{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--ink)}
+.pill-btn:hover{border-color:var(--accent)}
+.pill-btn:disabled{opacity:.5;cursor:not-allowed}
+.primary-btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:700}
+.primary-btn:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.chat-log{display:flex;flex-direction:column;gap:10px;padding:4px 0 12px;min-height:200px}
+.msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;box-shadow:var(--shadow)}
+.msg.user{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg .src{display:block;margin-top:6px;font-size:10.5px;color:var(--muted)}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chat-input{position:sticky;bottom:74px;display:flex;gap:8px;background:var(--bg);padding:10px 0}
+.chat-input input{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px;font-family:inherit;outline:none}
+.chat-input input:focus{border-color:var(--accent)}
+.chat-input button{width:46px;border-radius:14px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:17px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sugg button{background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:600}
+.sugg button:hover{border-color:var(--accent)}
+.lesson{display:flex;gap:12px;align-items:center}
+.lesson .thumb{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;background:color-mix(in srgb,var(--accent) 14%,#fff)}
+.lesson .lt{flex:1}
+.lesson .lt b{font-size:14px;display:block}
+.lesson .lt span{font-size:12px;color:var(--muted)}
+.dl{border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;background:#fff}
+.dl.done{border-color:var(--good);color:var(--good);background:#ecfdf5}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{background:#fafafa;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.badge .ic{font-size:26px}
+.badge b{display:block;font-size:11.5px;margin-top:4px}
+.badge.locked{opacity:.4;filter:grayscale(1)}
+.stat{flex:1;text-align:center}
+.stat b{font-size:20px;display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:11px;color:var(--muted)}
+.focus-ring{width:170px;height:170px;margin:14px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--accent) var(--p,0%),var(--line) 0)}
+.focus-inner{width:136px;height:136px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.focus-inner b{font-size:30px}
+.focus-inner span{font-size:11px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px 26px;max-height:80vh;overflow:auto;animation:up .25s;position:relative}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet h3{font-size:17px;margin-bottom:4px}
+.sheet .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.sheet-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:13.5px;line-height:1.5}
+.sheet-item b{display:block;font-size:13.5px;margin-bottom:2px}
+.sheet-item.warn{background:#fef3c7;border-color:#fde68a}
+.sheet-item.bad{background:#fee2e2;border-color:#fecaca}
+.sheet-item.good{background:#d1fae5;border-color:#a7f3d0}
+.close-x{position:absolute;top:14px;right:16px;font-size:18px;background:none;color:var(--muted)}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:30;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.page{padding-bottom:96px}
+.tab{flex:1;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:12px;font-size:10.5px;font-weight:600;color:var(--muted)}
+.tab .ti{font-size:19px}
+.tab.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1f2937;color:#fff;font-size:13px;font-weight:600;padding:11px 18px;border-radius:99px;opacity:0;transition:all .3s;z-index:80;pointer-events:none;max-width:88%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:521px){.page{padding-bottom:100px}}
+
+</style><!-- WELCOME -->
+<div id="welcome">
+  <div class="brand-badge"><span class="dot"></span> Hackathon Canlı Demo · Tamamen Çevrimdışı Çalışır</div>
+  <h1>Dijital <span>Yol Arkadaşım</span></h1>
+  <p class="sub">Eğitim eşitliği için yapay zeka destekli, çevrimdışı çalışabilen mobil öğrenme ekosistemi. Maskot Zeki; aynı karakter, üç yüz: Mini Zeki, Zeki ve Bilge Zeki.</p>
+  <div class="pillars">
+    <span class="pillar">🔌 Offline-First Zeka</span>
+    <span class="pillar">🎭 Yaşa Göre Maskot</span>
+    <span class="pillar">🛡️ Dijital Kalkan</span>
+    <span class="pillar">👨‍👩‍👧 Aile Rehberi</span>
+  </div>
+  <div class="mode-grid">
+    <div class="mode-card mc-mini" onclick="chooseMode('mini')">
+      <div class="face">🐣</div>
+      <h3>Mini Zeki</h3>
+      <p>İlkokul 1-4 · Masal ve oyun dili, sesli anlatım, yıldız ve rozetler.</p>
+      <span class="go">Başla →</span>
+    </div>
+    <div class="mode-card mc-orta" onclick="chooseMode('orta')">
+      <div class="face">🚀</div>
+      <h3>Zeki</h3>
+      <p>Ortaokul 5-8 · Konu tekrarı, mini deneyler, XP ve hafta serisi.</p>
+      <span class="go">Başla →</span>
+    </div>
+    <div class="mode-card mc-lise" onclick="chooseMode('lise')">
+      <div class="face">🦉</div>
+      <h3>Bilge Zeki</h3>
+      <p>Lise 9-12 · Sınav stratejisi, kariyer planı, hedef takibi.</p>
+      <span class="go">Başla →</span>
+    </div>
+  </div>
+  <div class="foot">Tema: Eğitim Eşitliğinde Yapay Zeka · Alt Tema: Dijital Okuryazarlık</div>
+</div>
+
+<!-- LEVEL TEST -->
+<div id="test" class="hidden">
+  <div class="test-card">
+    <div class="test-top"><b>Seviye Tespit Testi</b><span id="test-step">1 / 5</span></div>
+    <div class="bar"><i id="test-bar" style="width:20%"></i></div>
+    <div id="test-body"></div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="ava" id="tb-ava">🐣</div>
+    <div class="tt"><b id="tb-title">Dijital Yol Arkadaşım</b><span id="tb-sub">Mini Zeki modu</span></div>
+    <button class="icon-btn" id="net-btn" onclick="toggleAirplane()" title="Uçak Modu (Offline geçiş)">🛜</button>
+    <button class="icon-btn" onclick="openShield()" title="Dijital Kalkan">🛡️<span class="bubble" id="shield-bubble">1</span></button>
+  </div>
+  <div class="page" id="page-host"></div>
+  <nav class="tabbar">
+    <button class="tab on" data-tab="bugun" onclick="switchTab('bugun')"><span class="ti">🏠</span>Bugün</button>
+    <button class="tab" data-tab="dersler" onclick="switchTab('dersler')"><span class="ti">📚</span>Dersler</button>
+    <button class="tab" data-tab="zeki" onclick="switchTab('zeki')"><span class="ti">💬</span>Zeki</button>
+    <button class="tab" data-tab="rozet" onclick="switchTab('rozet')"><span class="ti">🏅</span>Rozet</button>
+    <button class="tab" data-tab="profil" onclick="switchTab('profil')"><span class="ti">👤</span>Profil</button>
+  </nav>
+</div>
+
+<div id="toast"></div>
+<div id="modal-host"></div>
+
+<script>
+/* ================= DATA & STATE ================= */
+
+const MODES = {
+  mini: { name: 'Mini Zeki', face: '🐣', sub: 'İlkokul 1-4 · Masal ve oyun dili', greet: 'Merhaba dostum! Ben Mini Zeki! 🌟 Bugün hangi masalı dinlemek istersin?' },
+  orta: { name: 'Zeki', face: '🚀', sub: 'Ortaokul 5-8 · Tekrar ve keşif dili', greet: 'Selam! Ben Zeki 🚀 Bugün hangi konuyu tekrar edelim? Takıldığın yerde birlikte bakarız.' },
+  lise: { name: 'Bilge Zeki', face: '🦉', sub: 'Lise 9-12 · Strateji ve kariyer dili', greet: 'Hoş geldin. Ben Bilge Zeki 🦉 Hedeflerine birlikte plan yapalım: hangi sınav ya da konu üzerinde çalışıyoruz?' }
+};
+
+const TESTS = {
+  mini: [
+    { q: 'Elifin 3 elması var, annesi 2 elma daha verdi. Kaç elması oldu?', a: ['4', '5', '6', '7'], c: 1 },
+    { q: 'Aşağıdakilerden hangisi bir masal karakteri olabilir?', a: ['Konuşan kaplumbağa', 'Kalemlik', 'Perde', 'Halı'], c: 0 },
+    { q: 'Yağmur yağınca gökyüzünde ne görünür?', a: ['Kurt', 'Gökkuşağı', 'Traktör', 'Buzdolabı'], c: 1 },
+    { q: 'Sayıların büyüğünü seç: 8 mi 12 mi?', a: ['8', '12', 'İkisi de aynı', 'Bilemedim'], c: 1 },
+    { q: 'Bir kitabın ilk sayfasına ne yazılır?', a: ['Son', 'Adı', 'İçindekiler', 'Fiyatı'], c: 1 }
+  ],
+  orta: [
+    { q: '3/4 kesrin ondalık gösterimi hangisidir?', a: ['0.34', '0.75', '1.25', '3.4'], c: 1 },
+    { q: 'Fotosentez için gerekli OLMAYAN ne?', a: ['Güneş ışığı', 'Su', 'Toprak rengi', 'Karbondioksit'], c: 2 },
+    { q: '"Tarihi" kelimesi hangi cümlede doğru kullanılmıştır?', a: ['Tarihi ev gezdik', 'Tarihî ev gezdik', 'Tarihli ev gezdik', 'Tarihin evi'], c: 1 },
+    { q: 'Bir üçgenin iç açıları toplamı kaç derecedir?', a: ['90', '180', '270', '360'], c: 1 },
+    { q: 'Ay hangi hareketiyle 29.5 günde tamamlanır?', a: ['Kendi ekseni', 'Dünya çevresindeki dolanım', 'Güneş çevresi', 'Mevsimler'], c: 1 }
+  ],
+  lise: [
+    { q: 'x² - 9 = 0 denkleminin kökleri toplamı?', a: ['0', '3', '-3', '9'], c: 0 },
+    { q: 'Mitokondrinin temel görevi?', a: ['Enerji üretimi', 'Protein sentezi', 'Depolama', 'Sekresyon'], c: 0 },
+    { q: 'Aşağıdaki edebi türlerden hangisi şiir türüdür?', a: ['Deneme', 'Epik', 'Makale', 'Biyografi'], c: 1 },
+    { q: 'Osmanlıda Tanzimat Fermanı hangi yıl ilan edildi?', a: ['1839', '1876', '1908', '1923'], c: 0 },
+    { q: 'Bir grafikte eğim, hangi değeri gösterir?', a: ['Alan', 'Değişim hızı', 'Toplam', 'Ortalama'], c: 1 }
+  ]
+};
+
+
+/* ================= HELPERS ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function toast(t){
+  const el = $('toast'); el.textContent = t; el.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+/* ================= FLOW ================= */
+function chooseMode(m){
+  S.mode = m; S.testIdx = 0; S.testScore = 0;
+  $('welcome').classList.add('hidden');
+  $('test').classList.remove('hidden');
+  renderTest();
+}
+
+function renderTest(){
+  const qs = TESTS[S.mode], q = qs[S.testIdx];
+  $('test-step').textContent = (S.testIdx+1) + ' / ' + qs.length;
+  $('test-bar').style.width = ((S.testIdx+1)/qs.length*100) + '%';
+  let h = '<div class="test-q">' + esc(q.q) + '</div>';
+  q.a.forEach((opt, i) => {
+    h += '<button class="opt" onclick="answerTest(' + i + ')">' + esc(opt) + '</button>';
+  });
+  $('test-body').innerHTML = h;
+}
+
+function answerTest(i){
+  const qs = TESTS[S.mode];
+  if(qs[S.testIdx].c === i) S.testScore++;
+  S.testIdx++;
+  if(S.testIdx < qs.length){ renderTest(); return; }
+  const lv = S.testScore <= 1 ? 'Temel' : (S.testScore <= 3 ? 'Orta' : 'İleri');
+  $('test-step').textContent = 'Bitti';
+  $('test-bar').style.width = '100%';
+  $('test-body').innerHTML =
+    '<div class="test-result"><div class="big">' + MODES[S.mode].face + '</div>' +
+    '<h3>Seviyen: ' + lv + '</h3>' +
+    '<p>5 soruda ' + S.testScore + ' doğru. Zeki artık seviyene göre anlatacak; ' +
+    'zorlandığın yerde bir adım geri, öğrendiğinde bir adım ileri gidecek.</p>' +
+    '<button class="cta" onclick="finishTest()">Uygulamaya Gir →</button></div>';
+}
+
+function finishTest(){
+  $('test').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  const m = MODES[S.mode];
+  $('tb-ava').textContent = m.face;
+  $('tb-title').textContent = 'Dijital Yol Arkadaşım';
+  $('tb-sub').textContent = m.sub;
+  S.chatLog = [];
+  renderTab('bugun');
+  toast(m.name + ' modu başlatıldı · Offline model yüklendi ✓');
+}
+
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  renderTab(t);
+}
+
+/* ================= TABS ================= */
+function renderTab(t){
+  const host = $('page-host');
+  if(t === 'bugun') host.innerHTML = tabBugun();
+  else if(t === 'dersler') host.innerHTML = tabDersler();
+  else if(t === 'zeki'){ host.innerHTML = tabZeki(); scrollChat(); }
+  else if(t === 'rozet') host.innerHTML = tabRozet();
+  else if(t === 'profil') host.innerHTML = tabProfil();
+}
+
+function tabBugun(){
+  const m = MODES[S.mode];
+  const taskBy = { mini: '🍎 Kesirler masalını dinle (3 yıldız)', orta: '🔬 Fotosentez mini deneyini izle (30 XP)', lise: '⏱️ 25 dk odak seansı başlat (40 XP)' };
+  const contBy = { mini: '🍎 Kesirler: Elma Masalı', orta: '➗ Kesirlerden Ondalığa', lise: '📐 İkinci Derece Denklem Stratejisi' };
+  return '<div class="banner ' + (S.online ? 'good' : 'warn') + '">' +
+    (S.online
+      ? '<span>🛜</span><span><b>Çevrimiçi:</b> Yeni ders paketleri arka planda önbelleğe alınıyor. Uçak modunda bile her şey çalışmaya devam eder.</span>'
+      : '<span>✈️</span><span><b>Uçak Modu açık:</b> İnternet yok! Zeki yerel model ve önbellekteki ders paketleriyle çalışmaya devam ediyor.</span>') + '</div>'
+    + '<div class="card"><div class="row"><div style="font-size:34px">' + m.face + '</div>'
+    + '<div><b>' + m.greet + '</b><div class="small muted">Günün mini görevi hazır 🎯</div></div></div></div>'
+    + '<div class="card"><h4>🎯 Günün Görevi</h4><p>' + taskBy[S.mode] + '</p>'
+    + '<button class="primary-btn full" style="margin-top:10px" onclick="doDaily()">Görevi Yap — ' + (S.mode==='mini'?'3 yıldız':'+30 XP') + '</button></div>'
+    + '<div class="card"><h4>📖 Kaldığın Yer</h4><div class="lesson"><div class="thumb">▶️</div>'
+    + '<div class="lt"><b>' + contBy[S.mode] + '</b><span>6:12 · %60 tamamlandı</span>'
+    + '<div class="meter" style="margin-top:6px"><i style="width:60%"></i></div></div></div>'
+    + '<button class="pill-btn full" style="margin-top:10px" onclick="playVideo(\'' + contBy[S.mode] + '\')">Devam Et ▶</button></div>'
+    + '<div class="card"><h4>👨‍👩‍👧 Haftalık Aile Görevi</h4><p>Bu hafta: "Ekransız 1 saat: ailece masa oyunu oynayın ve Zekiye anlatın."</p>'
+    + '<button class="pill-btn full" style="margin-top:10px" onclick="weeklyDone()">' + (S.weeklyDone ? '✓ Tamamlandı' : 'Tamamlandı olarak işaretle') + '</button></div>';
+}
+
+function tabDersler(){
+  let h = '<div class="banner ' + (S.online ? 'info' : 'warn') + '">' + (S.online
+    ? '<span>⬇️</span><span>Ders paketlerini indir, internet olmadan da izle. Videolar cihaza önbelleğe alınır.</span>'
+    : '<span>✈️</span><span>Uçak modu: yalnızca <b>indirilmiş</b> paketler oynatılabilir; Zeki yine cevap verir.</span>') + '</div>';
+  LESSONS[S.mode].forEach((L, i) => {
+    const done = S.downloaded.has(i);
+    h += '<div class="card"><div class="lesson"><div class="thumb">' + L.icon + '</div>'
+      + '<div class="lt"><b>' + esc(L.t) + '</b><span>' + esc(L.u) + ' · ' + L.m + '</span></div>'
+      + '<button class="dl ' + (done ? 'done' : '') + '" onclick="toggleDl(' + i + ')">' + (done ? '✓ İndirildi' : 'İndir') + '</button></div>'
+      + '<button class="pill-btn full" style="margin-top:10px" onclick="playVideo(\'' + esc(L.t) + '\')">▶ videoyu oynat (maskotlu anlatım)</button></div>';
+  });
+  h += '<div class="card"><h4>📺 Derse Yansıt</h4><p>İnternet olmayan okul ortamında sınıf içi gösterim için yan yana mod.</p><button class="pill-btn full" style="margin-top:10px" onclick="toast(\'Derse Yansıt modu: TV/Projektör bağlantısı simüle edildi ✓\')">Projektöre Bağlan</button></div>';
+  return h;
+}
+
+function tabRozet(){
+  const badges = [
+    { ic: '🌟', n: 'İlk Adım', ok: S.xp >= 10 }, { ic: '🔥', n: '7 Gün Serisi', ok: S.streak >= 7 },
+    { ic: '🍎', n: 'Kesir Ustası', ok: S.viewed.size >= 1 }, { ic: '🛡️', n: 'Dijital Kalkan', ok: true },
+    { ic: '⏱️', n: 'Odak Ustası', ok: S.focusDone >= 3 }, { ic: '👨‍👩‍👧', n: 'Aile Görevi', ok: S.weeklyDone }
+  ];
+  return '<div class="card"><div class="row"><div class="stat"><b>' + S.xp + '</b><span>XP</span></div>'
+    + '<div class="stat"><b>' + S.streak + '</b><span>Gün Seri</span></div>'
+    + '<div class="stat"><b>' + S.focusDone + '</b><span>Odak Seansı</span></div></div></div>'
+    + '<div class="card"><h4>🏅 Rozetler</h4><div class="badges">'
+    + badges.map(b => '<div class="badge ' + (b.ok ? '' : 'locked') + '"><div class="ic">' + b.ic + '</div><b>' + b.n + '</b></div>').join('')
+    + '</div></div>'
+    + '<div class="card"><h4>📈 Haftalık İlerleme</h4><p>Matematik %72 · Fen %58 · Dijital okuryazarlık %90</p>'
+    + '<div class="meter" style="margin-top:8px"><i style="width:72%"></i></div></div>';
+}
+
+function tabProfil(){
+  const m = MODES[S.mode];
+  return '<div class="card"><div class="row"><div style="font-size:40px">' + m.face + '</div>'
+    + '<div><b>' + m.name + ' Modu</b><div class="small muted">' + m.sub + '</div></div></div>'
+    + '<p style="margin-top:8px">Seviye tespit sonucu uygulanıyor; içerik zorluğu otomatik ayarlanır.</p></div>'
+    + '<div class="card"><h4>🔒 Odak Modu Ayarları</h4><p>Pomodoro seansları sırasında dağıtıcı bildirimler susturulur; uygulama kendi kullanımını da sınırlandırır — "Yeter, dinlen!" uyarısı.</p>'
+    + '<button class="pill-btn full" style="margin-top:10px" onclick="startFocus()">Odak Seansı Başlat (25 dk)</button></div>'
+    + '<div class="card"><h4>👥 Ebeveyn Bağlantısı</h4><p>Haftalık tek cümlelik öneriler ve sade uyarılar veli paneline gider. Reklam yok, veri satışı yok; kişisel veriler anonimleştirilir (KVKK uyumlu).</p>'
+    + '<button class="pill-btn full" style="margin-top:10px" onclick="openParent()">Ebeveyn Panelini Aç</button></div>'
+    + '<div class="card"><h4>🔄 Mod Değiştir</h4><div class="row" style="gap:8px;flex-wrap:wrap">'
+    + Object.keys(MODES).map(k => '<button class="pill-btn" onclick="switchMode(\'' + k + '\')">' + MODES[k].face + ' ' + MODES[k].name + '</button>').join('')
+    + '</div></div>'
+    + '<div class="card"><h4>ℹ️ Hakkında</h4><p>Dijital Yol Arkadaşım — Eğitim Eşitliğinde Yapay Zeka Destekli, Çevrimdışı Çalışabilen Mobil Öğrenme Ekosistemi. Bu demo %100 cihaz üzerinde çalışır.</p></div>';
+}
+/* __JS3__ */
+
+
+/* ================= ACTIONS ================= */
+function doDaily(){
+  const gain = S.mode === 'mini' ? 0 : 30;
+  if(S.mode === 'mini'){ toast('🌟🌟🌟 3 yıldız kazandın! Mini Zeki gururla seninle!'); S.xp += 10; }
+  else { S.xp += gain; toast('+' + gain + ' XP · Günlük görev tamamlandı ✓'); }
+  renderTab('bugun'); if(true) renderTab('rozet');
+}
+function weeklyDone(){
+  if(S.weeklyDone) return toast('Bu haftanın aile görevi zaten tamamlandı ✓');
+  S.weeklyDone = true; S.xp += 20; toast('👨‍👩‍👧 Aile görevi tamamlandı · +20 XP');
+  renderTab('bugun');
+}
+function toggleDl(i){
+  if(S.downloaded.has(i)){ S.downloaded.delete(i); toast('Paket kaldırıldı'); }
+  else {
+    if(!S.online) return toast('✈️ Uçak modunda indirme yapılamaz — çevrimiçinde indirin');
+    S.downloaded.add(i); toast('📦 Paket indirildi · offline izlenebilir ✓');
+  }
+  renderTab('dersler');
+}
+function playVideo(title){
+  openSheet('🎬 ' + title, 'Maskotlu Konu Videosu',
+    '<div class="sheet-item ' + (S.online || S.downloaded.size ? 'good' : 'bad') + '">' +
+    '<b>' + (S.online ? 'Oynatılıyor (önbellek + akış)' : (S.downloaded.size ? 'Offline oynatılıyor — indirilmiş paketten ✓' : 'Bu paket indirilmemiş: demo için tanıtım kartı gösteriliyor')) + '</b>' +
+    (S.mode === 'mini'
+      ? '"Merhaba dostum! Bugün elmalarla kesri öğreneceğiz. Bir elmayı ikiye böldük mü, her parça yarım olur..."'
+      : S.mode === 'orta'
+      ? '"Paydanın büyümesi parçayı küçültür! 1/2 ile 1/4\'ü karşılaştırarak başlayalım: pizza dilimlerini düşün."'
+      : '"İkinci derece denklemde diskriminant, köklerin karakterini belirler: Δ>0 → iki gerçek kök. Strateji: önce Δ, sonra kökler."') +
+    '</div>' +
+    '<div class="sheet-item"><b>Altyazı + sesli anlatım</b>Okuma gücü düşük öğrenciler için ses varsayılandır; altyazı eşlik eder.</div>' +
+    '<div class="sheet-item"><b>Erişim</b>' + (S.online ? 'Çevrimiçi akış + önbelleğe alındı' : 'Yerel önbellek (offline paket)') + '</div>');
+}
+
+/* -------- Focus mode -------- */
+let focusTimer = null;
+function startFocus(){
+  openSheet('⏱️ Odak Modu', 'Pomodoro · 25 dakika · bildirimler susturuldu',
+    '<div class="focus-ring" id="fring"><div class="focus-inner"><b id="fmin">25</b><span>dakika kaldı</span></div></div>' +
+    '<button class="primary-btn full" id="fbtn" onclick="beginFocus()">Seansı Başlat</button>');
+}
+function beginFocus(){
+  let left = 25 * 60;
+  const total = left;
+  $('fbtn').disabled = true; $('fbtn').textContent = 'Odak sürüyor… bildirimler susturuldu 🔕';
+  clearInterval(focusTimer);
+  focusTimer = setInterval(() => {
+    left--;
+    const mm = Math.floor(left / 60), ss = left % 60;
+    $('fmin').textContent = mm + ':' + (ss < 10 ? '0' : '') + ss;
+    $('fring').style.setProperty('--p', ((total - left) / total * 100) + '%');
+    if(left <= 0){
+      clearInterval(focusTimer);
+      S.focusDone++; S.xp += 40;
+      $('fbtn').textContent = '✓ Seans tamamlandı · +40 XP';
+      toast('⏱️ Odak seansı bitti · +40 XP · rozet ilerledi');
+    }
+  }, 60);
+}
+
+/* -------- Airplane mode -------- */
+function toggleAirplane(){
+  S.online = !S.online;
+  const btn = $('net-btn');
+  btn.textContent = S.online ? '🛜' : '✈️';
+  btn.style.background = S.online ? '' : '#fee2e2';
+  btn.style.borderColor = S.online ? '' : '#fecaca';
+  $('tb-sub').textContent = (S.online ? MODES[S.mode].sub : '✈️ Uçak Modu · Zeki yerel modelle çalışıyor');
+  toast(S.online ? '🛜 İnternet geri geldi · veriler senkronize ediliyor…' : '✈️ Uçak Modu AÇIK · Zeki offline çalışmaya devam ediyor!');
+  renderTab(currentTab());
+}
+function currentTab(){ const t = document.querySelector('.tab.on'); return t ? t.dataset.tab : 'bugun'; }
+
+/* -------- Zeki chat (offline local engine) -------- */
+const KB = {
+  mini: {
+    kesir: { q: '"Bir elmayı ikiye böldük mü, her parça yarım olur!" 🍎\nElifin 4 dilimi vardı, 2\'sini yedi. Kalan kaç dilim? Sayayım: 4\'ten geriye… 3… 2! Kalan 2 dilim! 🌟',
+      a: 'Adım adım: 1) Toplam dilimi say. 2) Yenen dilimleri çıkar. 3) Kalanı söyle. Şimdi sen dene: 5 dilimin 2\'sini yersen kaç kalır?' },
+    toplama: { q: '"Küçük tavşanın 3 havucu var, arkadaşı 2 tane daha getiriyor!" 🐰\nHepsini bir sepette toplayalım: 3 + 2 = 5 havucu! Neşeli tavşan mest! 🎉',
+      a: 'Sayıları bir sepette buluşturmak toplama demek! Parmaklarınla sayabilirsin: 3… 4… 5!' },
+    gunes: { q: '"Güneş uyanır, su damlacıkları dans etmeye başlar!" ☀️\nGökkuşağı, güneş ışığı ve yağmur damlasının dansından doğar! 🌈',
+      a: 'Yağmurdan sonra güneş çıkarsa gökyüzüne bak: renkli yayın gökkuşağı! Kaç rengi var, saymaya ne dersin?' },
+    default: { q: 'Bunu birlikte keşfedelim! 🌟 Masalımız şöyle başlar: bir zamanlar meraklı bir çocuk varmış…\nBu konuyu masal gibi anlatmamı ister misin?',
+      a: 'Bana konuyu masal kahramanı gibi sor: "kesir masalını anlat" ya da "toplama masalı" de!' }
+  },
+  orta: {
+    kesir: { q: 'Kesirleri ondalığa çevirirken paydaya bakarız: 1/2 = 0.5, 1/4 = 0.25.\nNeden? Çünkü payda 10\'un katına genişletilebilir: 1/2 = 5/10. Şimdi sen dene: 3/4 kaçtır?',
+      a: 'Adım adım: 1) Paydadan yola çık. 2) Paydayı 10/100\'ün katına genişlet. 3) Payı aynı sayıyla çarp. 3/4 = 75/100 = ?' },
+    fotosentez: { q: 'Fotosentez formülü: 6CO₂ + 6H₂O + ışık → C₆H₁₂O₆ + 6O₂\n"Neden toprak rengi değil?" diye soruyorsun, değil mi? Çünkü karbondioksit havadan, su köklerden gelir; toprak sadece mineraller taşır. 🌱',
+      a: 'Mini deney: suda ıslatılmış yaprağı güneşte beklet — kabarcıklar oksijendir! Soru: bitki geceleri ne yapar, tahmin et.' },
+    harfler: { q: 'Kural şu: sonuna gelen ekler sessiz harfle biten kelimelerde "tarihî" biçiminde ayrı yazılır (istisna: "-yor" hep ayrı).\n"Tarihî ev" doğru; çünkü "i" sesi ayrı okunur. 👍',
+      a: 'Adım adım: 1) Kelimenin son harfine bak. 2) Ekin baş harfini kontrol et. 3) Şüphede kalırsan büyük çoğunluk kuralını hatırla.' },
+    default: { q: 'İyi soru! Beraber bakalım 🔍 Bu konuda önce ne bildiğini söyle, ekseni birlikte bulalım.\nİpucu istersen "ipucu" yaz; çözümü adım adım ister sana göstereyim.',
+      a: 'Şunları deneyebilirsin: "kesirleri anlat", "fotosentez neden önemli", "istikrarlı harfler kuralı".' }
+  },
+  lise: {
+    denklem: { q: 'x² - 9 = 0 → çarpanlara ayır: (x-3)(x+3) = 0 → x = ±3.\nStrateji: iki kare farkını gör. Diskriminant genel yol: Δ = b² - 4ac. Burada a=1, b=0, c=-9 → Δ = 36 > 0, iki gerçek kök.',
+      a: 'Çözüm yönlendirmesi: 1) Denklemi 0\'a eşitle. 2) Çarpanlara ayırmayı dene. 3) Olmazsa diskriminant kullan. Sınav ipucu: ±3 yazmayı unutma, işaret hatları en sık hata!' },
+    mitoz: { q: 'Mitoz: 2n → 2n, vücut hücreleri, büyüme ve onarım. Mayoz: 2n → n, üreme hücreleri, çeşitlilik.\nSınav stratejisi: krossing-over yalnız mayozda — soru kökünü buradan ayıklarsan şıklar hızla elenir. 🧬',
+      a: 'Adım adım karşılaştır: 1) Kromozom sayısı değişimi. 2) Hücre tipi. 3) Genetik çeşitlilik var mı? Tabloyu çizip kendine sor.' },
+    kaygi: { q: 'Sınav kaygısında kanıtlanmış üç adım: 1) 4-7-8 nefes (4 sn al, 7 tut, 8 ver) — 3 tur. 2) Zihinsel yeniden çerçeveleme: "heyecan, hazırlığın sinyali". 3) 5 dakikalık genel bakış planı.',
+      a: 'Bilge Zeki planı: A) Bu hafta 3 odak seansı. B) Her seans sonunda 5 soruluk mini test. C) Kaygı 7/10 üstüne çıkarsa nefes egzersizi. Hangisinden başlayalım?' },
+    kariyer: { q: 'Kariyer planı üç katman: 1) İlgi alanı haritası (neyi merak ediyorsun?). 2) Yetkinlik envanteri (nelerde iyisin?). 3) Somut yol (hangi bölüm, hangi sınav, hangi adım?).',
+      a: 'Örnek hedef: "Yapay zeka mühendisi" → lise: fen-matemamatik ağırlık → üniversite: bilgisayar/yapay zeka müh. → şimdi: matematik tekrar + kodlama temeli. Kendi hedefini söyle, birlikte plana dökelim.' },
+    default: { q: 'Söyle bakalım, hangi hedefe odaklanıyoruz? Sınav stratejisi, ders anlatımı mı, yoksa kariyer planı mı?\nBelirli bir konu için: "denklem", "mitoz", "kaygı" veya "kariyer" yaz.',
+      a: 'Adım adım ilerleyelim: önce konuyu seç, sonra hedef puanı, birlikte 7 günlük plan çıkaralım.' }
+  }
+};
+
+function zekiReply(text){
+  const t = text.toLowerCase();
+  const pack = KB[S.mode];
+  const pick = (k) => pack[k] || pack.default;
+  let node;
+  if(t.includes('kesir') || t.includes('ondalık')) node = pick('kesir');
+  else if(t.includes('topla') || t.includes('havuç')) node = pick('toplama');
+  else if(t.includes('güneş') || t.includes('gökkuşağı') || t.includes('yağmur')) node = pick('gunes');
+  else if(t.includes('fotosentez') || t.includes('bitki')) node = pick('fotosentez');
+  else if(t.includes('harf') || t.includes('yazım')) node = pick('harfler');
+  else if(t.includes('denklem') || t.includes('x²') || t.includes('kök')) node = pick('denklem');
+  else if(t.includes('mitoz') || t.includes('mayoz') || t.includes('biyoloji')) node = pick('mitoz');
+  else if(t.includes('kaygı') || t.includes('stres') || t.includes('sınav')) node = pick('kaygi');
+  else if(t.includes('kariyer') || t.includes('meslek') || t.includes('hedef')) node = pick('kariyer');
+  else node = pack.default;
+  return { main: node.q, guide: node.a };
+}
+
+function sendChat(txt){
+  const input = $('chat-in');
+  const val = (txt || input.value).trim();
+  if(!val) return;
+  if(input) input.value = '';
+  S.chatLog.push({ who: 'user', text: val });
+  drawChat();
+  const log = $('chat-log');
+  log.insertAdjacentHTML('beforeend', '<div class="msg bot" id="typing"><span class="typing"><i></i><i></i><i></i></span></div>');
+  scrollChat();
+  setTimeout(() => {
+    const ty = $('typing');
+    const r = zekiReply(val);
+    S.chatLog.push({ who: 'bot', text: r.main, src: 'Zeki · ' + (S.online ? 'offline-öncelikli hibrit model' : 'yerel quantize model (offline)') });
+    S.chatLog.push({ who: 'bot', text: r.guide, src: 'Pedagojik kural: cevap doğrudan verilmez, adım adım yol gösterilir' });
+    if(ty) ty.remove();
+    drawChat(); scrollChat();
+    S.xp += 2;
+  }, 700);
+}
+function drawChat(){
+  const log = $('chat-log'); if(!log) return;
+  log.innerHTML = S.chatLog.map(m =>
+    '<div class="msg ' + m.who + '">' + esc(m.text) + (m.src ? '<span class="src">' + esc(m.src) + '</span>' : '') + '</div>'
+  ).join('');
+}
+function scrollChat(){ const log = $('chat-log'); if(log) log.scrollTop = log.scrollHeight; }
+
+function tabZeki(){
+  const m = MODES[S.mode];
+  const sugg = { mini: ['kesir masalını anlat', 'toplama masalı', 'gökkuşağı nasıl olur'],
+                 orta: ['kesirleri anlat', 'fotosentez neden önemli', 'istikrarlı harfler kuralı'],
+                 lise: ['denklem stratejisi', 'sınav kaygısı', 'kariyer planı'] }[S.mode];
+  let h = '<div class="banner ' + (S.online ? 'good' : 'warn') + '">' + (S.online
+    ? '<span>💡</span><span><b>' + m.name + ' hazır.</b> Hibrit mimari: internet varsa bulut modeli, yoksa cihaz içi hafif model. Ceza yok, sadece yol gösterme.</span>'
+    : '<span>✈️</span><span><b>Uçak Modu:</b> Zeki şu an cihazdaki yerel modelle cevap veriyor — internet gerekmiyor.</span>') + '</div>';
+  h += '<div class="sugg">' + sugg.map(s => '<button onclick="sendChat(\'' + s + '\')">' + s + '</button>').join('') + '</div>';
+  h += '<div class="chat-log" id="chat-log"></div>';
+  h += '<div class="chat-input"><input id="chat-in" placeholder="' + m.name + '\'ye bir şey sor…" onkeydown="if(event.key===\'Enter\')sendChat()"><button onclick="sendChat()">➤</button></div>';
+  if(S.chatLog.length === 0){
+    S.chatLog.push({ who: 'bot', text: m.greet, src: null });
+  }
+  return h;
+}
+
+/* -------- Shield / parent -------- */
+function openShield(){
+  const items = S.shieldEvents.map(e =>
+    '<div class="sheet-item ' + e.t + '"><b>' + (e.t === 'warn' ? '⚠️ ' : e.t === 'good' ? '✅ ' : 'ℹ️ ') + e.b + '</b>' + esc(e.x) + '</div>').join('');
+  openSheet('🛡️ Dijital Kalkan', 'Siber zorbalık tespiti · güvenilir kaynak sıralaması · dezenformasyon uyarısı · odak modu', items +
+    '<div class="sheet-item good"><b>✅ Ekran süresi dengesi</b>"Yeter, dinlen!" uyarısı: uygulama kendi kullanımını da sınırlandırır; bağımlılık değil özerklik tasarlanır.</div>');
+}
+function openParent(){
+  const items =
+    '<div class="sheet-item good"><b>📅 Haftalık öneri (tek cümle)</b>"Bu hafta çocuğunuzla 20 dakika birlikte kesir masalını izleyin ve elmayla bölme yapın."</div>' +
+    '<div class="sheet-item warn"><b>⚠️ Veli uyarısı — sade dil</b>"Çocuğunuzun sohbetinde zorbalık kalıbı yakalandı; Zeki adım adım destek verdi. Evde konuşmak için: \'Bugün arkadaşlarınla aranda her şey yol mu?\'"</div>' +
+    '<div class="sheet-item"><b>📊 Haftalık özet</b>3 ders paketi tamamlandı · 2 odak seansı · 45 dk ekran süresi (hedefin içinde) · Matematikte %20 ilerleme.</div>' +
+    '<div class="sheet-item"><b>🔐 Veri güvencesi</b>Kişisel veriler anonimleştirilir; reklam ve veri satışı yoktur. Lise grubunda genç kullanıcıya veri rıza kontrolü verilir (KVKK).</div>';
+  openSheet('👨‍👩‍👧 Ebeveyn Mikro-Rehberi', 'Teknik terim yok · haftada tek öneri · sade uyarılar', items);
+}
+function openSheet(title, sub, bodyHtml){
+  $('modal-host').innerHTML =
+    '<div class="modal" onclick="if(event.target===this)closeSheet()"><div class="sheet">' +
+    '<button class="close-x" onclick="closeSheet()">✕</button>' +
+    '<h3>' + title + '</h3><div class="sub">' + sub + '</div>' + bodyHtml + '</div></div>';
+}
+function closeSheet(){ $('modal-host').innerHTML = ''; }
+
+function switchMode(k){
+  S.mode = k;
+  const m = MODES[k];
+  $('tb-ava').textContent = m.face;
+  $('tb-sub').textContent = S.online ? m.sub : '✈️ Uçak Modu · Zeki yerel modelle çalışıyor';
+  S.chatLog = [];
+  document.body.dataset.mode = k;
+  renderTab(currentTab());
+  toast(m.face + ' ' + m.name + ' moduna geçildi · dil ve görünüm güncellendi');
+}
+
+/* ================= TAM SÜRÜM · VERİ KATMANI ================= */
+/* Full-version data layer. REDECLARES LESSONS as var (allowed re-assignment via
+   function-scope trick is NOT possible for const in same script; so we delete the
+   js1 LESSONS block at assembly time and use this one as the single source). */
+
+var LESSONS = {
+  mini: [
+    { icon: '🍎', t: 'Kesirler: Elma Masalı', u: 'Matematik · Ünite 2', m: '4 dk · Sesli masal', quiz: 'kesir' },
+    { icon: '🐘', t: 'Hayvanlar Sayıyor', u: 'Matematik · Sayılar', m: '3 dk · Masal formatı', quiz: 'sayi' },
+    { icon: '🌧️', t: 'Yağmurun Serüveni', u: 'Fen · Doğa Olayları', m: '4 dk · Sesli', quiz: 'sucik' },
+    { icon: '🌈', t: 'Gökkuşağının Sırrı', u: 'Fen · Işık ve Renk', m: '3 dk · Sesli', quiz: 'gokkusagi' },
+    { icon: '🧒', t: 'Dijital Nezaket', u: 'Kişisel Gelişim', m: 'Mini Zeki ile', quiz: 'nezaket' },
+    { icon: '🔐', t: 'Parolam Kaledir', u: 'Dijital Okuryazarlık', m: 'Mini Zeki ile', quiz: 'parola' }
+  ],
+  orta: [
+    { icon: '🔬', t: 'Fotosentez Mini Deneyi', u: 'Fen · Ünite 3', m: '5 dk · Animasyon + deney', quiz: 'fotosentez' },
+    { icon: '➗', t: 'Kesirlerden Ondalığa', u: 'Matematik · Ünite 2', m: '5 dk · Örnek soru', quiz: 'ondalik' },
+    { icon: '📜', t: 'İstikrarlı Harfler', u: 'Türkçe · Yazım', m: '4 dk · Tekrar', quiz: 'harfler' },
+    { icon: '🧮', t: 'Taban ve Üslü Sayılar', u: 'Matematik · Sayılar', m: '5 dk · Tekrar', quiz: 'taban' },
+    { icon: '🔐', t: 'Güvenli Parola', u: 'Dijital Okuryazarlık', m: 'Zeki ile', quiz: 'parola' },
+    { icon: '🔍', t: 'Kaynağı Sorgula!', u: 'Dijital Okuryazarlık', m: 'Zeki ile', quiz: 'kaynak' }
+  ],
+  lise: [
+    { icon: '📐', t: 'İkinci Derece Denklem Stratejisi', u: 'Matematik · Ünite 1', m: '6 dk · Kısa özet + strateji', quiz: 'denklem' },
+    { icon: '🧬', t: 'Mitoz-Mayoz Karşılaştırması', u: 'Biyoloji · Ünite 2', m: '5 dk · Kısa ders özeti', quiz: 'mitoz' },
+    { icon: '⚛️', t: 'Newton Yasaları ve Serbest Cisim', u: 'Fizik · Ünite 1', m: '6 dk · Strateji', quiz: 'newton' },
+    { icon: '🧪', t: 'Mol Kavramı ve Stokiyometri', u: 'Kimya · Ünite 1', m: '6 dk · Kısa özet', quiz: 'mol' },
+    { icon: '⏱️', t: 'Sınav Kaygısı Yönetimi', u: 'Kişisel Gelişim', m: 'Bilge Zeki ile', quiz: 'kaygi' },
+    { icon: '🧭', t: 'Kariyer Planı 101', u: 'Kişisel Gelişim', m: 'Hedef takibi', quiz: 'kariyer' }
+  ]
+};
+
+/* Development series ('Zeki ile Yolculuk') — PDF 4.4 */
+const GROWTH = {
+  mini: [
+    { icon: '🤝', t: 'Dijital Nezaket Temelleri', body: 'Mesaj yazarken BÜYÜK HARFLE bağırmak sayılmaz! 😊 Ekranın ardındaki arkadaşın da duyguları var. "Lütfen" ve "Teşekkürler" ekranda da geçerlidir. Bir mesaj kalbini üzersen, büyük birine söyle!' },
+    { icon: '🦉', t: 'Ekranı Kapatma Zamanı', body: 'Mini Zeki de bazen dinlenir! 💤 Günde 45 dakikadan fazla ekranda kalmak gözünü yorar ve oyun oynamaktan alıkoyar. Gerçek dünyada oynanacak çok eğlenceli şey var: resim yapmak, arkadaşlarınla koşmak!' }
+  ],
+  orta: [
+    { icon: '🎯', t: 'Odaklanma Sanatı', body: 'Beynin bir kas gibidir; çalıştıkça güçlenir. Pomodoro: 25 dakika tam odak + 5 dakika mola. Odak seansları rozet sekmesinde XP olarak işlenir.' },
+    { icon: '🔐', t: 'Güvenli Parola Kuralları', body: '1) En az 12 karakter. 2) Doğum tarihi veya adını KULLANMA. 3) Her hesap için farklı parola. 4) Şifreli cümle kur: "Oklumda3kedi!koşar" gibi. 5) Parolanı kimseyle paylaşma — en yakın arkadaşına bile.' }
+  ],
+  lise: [
+    { icon: '🧠', t: 'Sınav Kaygısı Yönetimi', body: 'Kaygı, hazırlığın sinyalidir. 4-7-8 nefes tekniği (4 sn al, 7 tut, 8 ver) × 3 tur; sonra 5 dakikalık genel bakış planı. Zeki ile kişiselleştirilmiş plan çıkar.' },
+    { icon: '🧭', t: 'Kariyer Planlama Rehberi', body: '1) İlgi alanı haritası: neyi merak ediyorsun? 2) Yetkinlik envanteri: nelerde iyisin? 3) Somut yol: hangi bölüm, hangi sınav, hangi adım? Haftalık hedef koy, planlayıcıda takip et.' }
+  ]
+};
+
+/* Full quiz banks keyed by LESSONS[].quiz (4 soru/banka) */
+const QUIZ = {
+  kesir: [
+    { q: 'Bir elmayı 4 eşit parçaya böldük, 3 parçasını yedik. Kaç parça kaldı?', a: ['1', '2', '3', '4'], c: 0 },
+    { q: '1/2 ile 1/4 hangisi daha BÜYÜK?', a: ['1/4', '1/2', 'Eşittir', 'Bilemedim'], c: 1 },
+    { q: '2 elmanın yarısı kaç elma eder?', a: ['1', '2', '3', '4'], c: 0 },
+    { q: '3/4 kesrinin payı kaçtır?', a: ['3', '4', '7', '12'], c: 0 }
+  ],
+  sayi: [
+    { q: 'Tavşanın 3 havucu var, arkadaşı 2 getirir. Toplam kaç?', a: ['4', '5', '6', '7'], c: 1 },
+    { q: '7 - 3 kaçtır?', a: ['3', '4', '5', '10'], c: 1 },
+    { q: 'Hangisi en büyüktür?', a: ['9', '12', '15', '6'], c: 2 },
+    { q: '2 + 2 + 1 kaçtır?', a: ['4', '5', '6', '3'], c: 1 }
+  ],
+  sucik: [
+    { q: 'Yağmur damlası gökten ne olarak düşer?', a: ['Su', 'Kum', 'Toz', 'Kar'], c: 0 },
+    { q: 'Bulutlar neyle doludur?', a: ['Su damlacıkları', 'Pamuk', 'Duman', 'Yıldız'], c: 0 },
+    { q: 'Yağmur suyu toprağa düşince ne olabilir?', a: ['Buharlaşabilir', 'Kaybolur', 'Uçar', 'Şeker olur'], c: 0 },
+    { q: 'Güneş açınca ıslak zeminde ne olur?', a: ['Kurur', 'Donar', 'Çoğalır', 'Renklenir'], c: 0 }
+  ],
+  gokkusagi: [
+    { q: 'Gökkuşağında kaç renk vardır?', a: ['5', '6', '7', '8'], c: 2 },
+    { q: 'Gökkuşağı ne zaman görünür?', a: ['Yağmur + güneş', 'Kar + rüzgar', 'Sis', 'Gece'], c: 0 },
+    { q: 'Gökkuşağının ilk rengi hangisidir?', a: ['Kırmızı', 'Mavi', 'Yeşil', 'Sarı'], c: 0 },
+    { q: 'Gökkuşağını görmek için güneşe arkamızı mı dönmeliyiz?', a: ['Evet, arkamızı dönmeliyiz', 'Hayır, güneşe bakmalıyız', 'Gözümüzü kapatmalıyız', 'Bağırmalıyız'], c: 0 }
+  ],
+  nezaket: [
+    { q: 'Mesajda BÜYÜK HARFLE yazmak ne anlama gelir?', a: ['Bağırmak gibi', 'Şarkı söylemek', 'Şaka', 'Hiçbir şey'], c: 0 },
+    { q: 'Ekran arkadaşına "Teşekkürler!" demek…', a: ['Güzeldir', 'Yasaktır', 'Gereksizdir', 'Zorunludur'], c: 0 },
+    { q: 'Bir mesaj kalbini üzerse ne yapmalı?', a: ['Büyüğe söyle', 'Cevap yaz', 'Sil ve unut', 'Arkadaşlarına yaz'], c: 0 },
+    { q: 'Ekranın ardındaki kişi…', a: ['Gerçek bir insandır', 'Robot', 'Oyun karakteri', 'Hayvandır'], c: 0 }
+  ],
+  parola: [
+    { q: 'Güçlü parolada aşağıdakilerden hangisi OLMAMALI?', a: ['Doğum günün', 'Harfler', 'Sayılar', 'İşaretler'], c: 0 },
+    { q: 'Parolanı kimseyle paylaşmalısın?', a: ['Kimseyle', 'En yakın arkadaşınla', 'Öğretmeninle', 'Kardeşinle'], c: 0 },
+    { q: 'En az kaç karakterli parola güçlüdür?', a: ['12', '3', '5', '6'], c: 0 },
+    { q: '"Oklumda3kedi!koşar" parolası…', a: ['Güçlü ve akılda kalıcı', 'Çok kısa', 'Çok uzun', 'Yasaktır'], c: 0 }
+  ],
+  fotosentez: [
+    { q: 'Fotosentez için gerekli OLMAYAN?', a: ['Toprak rengi', 'Güneş ışığı', 'Su', 'CO₂'], c: 0 },
+    { q: 'Fotosentezde açığa çıkan gaz?', a: ['Oksijen', 'Azot', 'Helyum', 'Metan'], c: 0 },
+    { q: 'Fotosentez hangi organelde olur?', a: ['Kloroplast', 'Mitokondri', 'Çekirdek', 'Ribozom'], c: 0 },
+    { q: 'Bitki geceleri fotosentez yapar mı?', a: ['Işık olmadığından yapamaz', 'Daha hızlı yapar', 'Yapamaz ama solunum yapar', 'Yapmaz, ölür'], c: 0 }
+  ],
+  ondalik: [
+    { q: '3/4 ondalık gösterimi?', a: ['0.75', '0.34', '1.25', '3.4'], c: 0 },
+    { q: '1/2 = ?', a: ['0.5', '0.2', '2.0', '1.5'], c: 0 },
+    { q: '0.25 kesir olarak?', a: ['1/4', '1/2', '1/3', '2/5'], c: 0 },
+    { q: 'Hangisi büyüktür?', a: ['0.6', '0.4', '0.2', '0.1'], c: 0 }
+  ],
+  harfler: [
+    { q: 'Doğru yazılışı hangisi?', a: ['Tarihî ev', 'Tarihi ev', 'Tarihli ev', 'Tarih-in ev'], c: 0 },
+    { q: '"-yor" eki nasıl yazılır?', a: ['Hep ayrı', 'Hep bitişik', 'Bazen', 'Kural yok'], c: 0 },
+    { q: 'Sessiz harfle biten kelimeye sesli ek gelince…', a: ['Ayrı yazılır', 'Bitişik yazılır', 'Silinmez, kural uygulanır', 'Değişmez'], c: 2 },
+    { q: 'Doğru olan hangisi?', a: ['arabadaki kedi', 'araba-daki kedi', 'arabada ki kedi', 'arabada-kı kedi'], c: 0 }
+  ],
+  taban: [
+    { q: '2³ kaçtır?', a: ['8', '6', '9', '12'], c: 0 },
+    { q: '10⁴ kaçtır?', a: ['10.000', '1.000', '100.000', '40'], c: 0 },
+    { q: '5⁰ kaçtır?', a: ['1', '0', '5', '25'], c: 0 },
+    { q: '3² · 3¹ = ?', a: ['3³', '3²', '9³', '6¹'], c: 0 }
+  ],
+  kaynak: [
+    { q: 'Hangi kaynak daha güvenilirdir?', a: ['Eğitim bakanlığı sitesi', 'Anonim forum', 'Tanınmayan blog', 'Sosyal medya gönderisi'], c: 0 },
+    { q: 'Bir haberin kaynağını nereden kontrol ederiz?', a: ['Yazar ve kurum bilgisi', 'Beğeni sayısı', 'Görsel güzelliği', 'Başlık uzunluğu'], c: 0 },
+    { q: 'Reklam amaçlı içerik…', a: ['Şüpheyle yaklaşılır', 'Her zaman doğrudur', 'Hiç kontrol edilmez', 'Sadece TVde bulunur'], c: 0 },
+    { q: 'Aynı bilgiyi doğrulamak için…', a: ['Birden çok güvenilir kaynak', 'Tek sosyal medya', 'Rüya', 'Şans'], c: 0 }
+  ],
+  denklem: [
+    { q: 'x² - 9 = 0 → kökler toplamı?', a: ['0', '6', '-6', '3'], c: 0 },
+    { q: 'Δ = b² - 4ac. a=1, b=2, c=1 → Δ?', a: ['0', '4', '-4', '2'], c: 0 },
+    { q: 'Δ < 0 ise kökler…', a: ['Gerçek değildir', 'İki pozitif', 'İki negatif', 'Bir tanedir'], c: 0 },
+    { q: '(x-3)(x+3) hangi ifadeye açılır?', a: ['x² - 9', 'x² + 9', 'x² - 6x + 9', 'x² + 6x + 9'], c: 0 }
+  ],
+  mitoz: [
+    { q: 'Mitoz sonucu kromozom sayısı?', a: ['Değişmez (2n)', 'Yarıya iner (n)', 'İki katına çıkar', 'Sıfırlanır'], c: 0 },
+    { q: 'Krossing-over hangi bölünmede olur?', a: ['Mayoz', 'Mitoz', 'İkisinde', 'Hiçbirinde'], c: 0 },
+    { q: 'Üreme hücreleri hangi bölünmeyle oluşur?', a: ['Mayoz', 'Mitoz', 'Amitoz', 'Bölünmez'], c: 0 },
+    { q: 'Büyüme ve onarım hangi bölünmeyle?', a: ['Mitoz', 'Mayoz', 'İkisi birden', 'Hiçbiri'], c: 0 }
+  ],
+  newton: [
+    { q: 'Newton 1. yasa başka adıyla?', a: ['Eylemsizlik yasası', 'İtme-çekme', 'Eylem-tepki', 'Kütle çekimi'], c: 0 },
+    { q: 'F = m · a. m=2kg, a=3m/s² → F?', a: ['6 N', '5 N', '1.5 N', '9 N'], c: 0 },
+    { q: 'Denge halindeki cisme net kuvvet?', a: ['0', 'Kütle kadar', 'Yer çekimi kadar', 'Sonsuz'], c: 0 },
+    { q: 'Eylem-tepki kuvvetleri…', a: ['Eşit ve zıt yönlü', 'Eşit ve aynı yönlü', 'Farklı büyüklükte', 'Hiç etkileşmez'], c: 0 }
+  ],
+  mol: [
+    { q: '1 mol kaç taneciktir?', a: ['6.02·10²³', '3.14·10²³', '10⁶', '9.8'], c: 0 },
+    { q: 'H₂O mol kütlesi?', a: ['18 g/mol', '10 g/mol', '36 g/mol', '2 g/mol'], c: 0 },
+    { q: '22.4 L hangi koşulda 1 mol gaz hacmidir?', a: ['STP (0°C, 1 atm)', '100°C', 'Her koşulda', '1°C'], c: 0 },
+    { q: 'C (12 g/mol) 24 gram kaç mol?', a: ['2', '1', '12', '24'], c: 0 }
+  ],
+  kaygi: [
+    { q: '4-7-8 nefes tekniğinde nefes kaç sn tutulur?', a: ['7', '4', '8', '10'], c: 0 },
+    { q: 'Kaygının olumlu yönü?', a: ['Hazırlığın sinyalidir', 'Hiç yoktur', 'Yalnız başarısızlıkta', 'Sadece stres'], c: 0 },
+    { q: 'Sınav öncesi en iyi strateji?', a: ['Planlı tekrar + uyku', 'Gece boyu çalışma', 'Hiç çalışmama', 'Telefonla vakit'], c: 0 },
+    { q: 'Kaygı 7/10 üstüne çıkarsa?', a: ['Nefes egzersizi yap', 'Sınava girme', 'Kafein al', 'Hiçbir şey yapma'], c: 0 }
+  ],
+  kariyer: [
+    { q: 'Kariyer planı hangi sırayla kurulur?', a: ['İlgi → yetkinlik → somut yol', 'Yol → ilgi → yetkinlik', 'Rastgele', 'Sadece maaş'], c: 0 },
+    { q: 'SMART hedefte "S" ne demek?', a: ['Spesifik', 'Sade', 'Seri', 'Standart'], c: 0 },
+    { q: 'Hangisi somut hedeftir?', a: ['Haftada 20 matematik sorusu', 'İyi olmak', 'Başarılı olmak', 'Şansımı denerim'], c: 0 },
+    { q: 'Planlayıcı ne işe yarar?', a: ['Hedefleri takip eder', 'Oyun oynatır', 'Uyutur', 'Şarkı söyler'], c: 0 }
+  ]
+};
+
+/* Shield scenarios: Dijital Kalkan live detection demos (PDF 4.5) */
+const SHIELD_DEMO = [
+  { chat: 'yazdığın şey çok saçma, kimse seninle konuşmak istemiyor', verdict: 'ZORBALIK', detail: 'Aşağılama + dışlama kalıbı algılandı. Zeki: "Bu tür mesajlar sana ait değil. Ekran görüntüsünü al, büyüğüne göster, engelle." Veliye sade uyarı gönderildi.' },
+  { chat: 'bu bilgiyi kimse bilmiyor, herkes öyle diyor kesin doğrudur', verdict: 'DEZENFORMASYON', detail: 'Kanıtsız genelleme algılandı. Zeki: "Herkes diyor yeterli değil. Kaynağı sorgula!" — güvenilir kaynak sıralaması önerildi.' },
+  { chat: 'sen gerçekten aptalsın, kimse seni sevmiyor', verdict: 'ZORBALIK', detail: 'Kişisel saldırı kalıbı. Zeki: "1) Yanıt verme, 2) Ekran görüntüsü al, 3) Engelle, 4) Güven büyüğüne bildir." Kalkan olay kaydı oluşturuldu.' },
+  { chat: 'kazanmak için şifremi paylaşıyorum, katıl bana', verdict: 'GÜVENLİK', detail: 'Parola paylaşım riski! Zeki: "Parolan kaledir — kimseyle paylaşılmaz." Konu otomatik "Güvenli Parola" dersine yönlendirildi.' },
+  { chat: 'bugün matematikte kesirleri öğrendim, çok keyifliydi', verdict: 'TEMİZ', detail: 'Olumlu içerik. Kalkan sessiz; Zeki kutlama mesajı gönderdi ve XP eklendi.' }
+];
+
+/* Zeki engine v2: arithmetic helper (js5 uses this) */
+const ZEKE = {
+  arith: (t) => {
+    const m = t.match(/(\d+)\s*([+\-×x*])\s*(\d+)/);
+    if(!m) return null;
+    const a = +m[1], b = +m[3], op = m[2];
+    let r = op === '+' ? a + b : op === '-' ? a - b : a * b;
+    return { a, b, op, r };
+  }
+};
+
+/* ================= TAM SÜRÜM · UI + ZEKİ MOTORU v2 ================= */
+/* Overrides v1 (same function names, later wins): lesson player + quiz engine,
+   Zeki engine v2, shield, parent panel, badges/XP/level/streak, localStorage. */
+
+function defaultState(){
+  return {
+    mode: null, xp: 0, streak: 1, focusDone: 0, quizDone: 0, quizRight: 0,
+    lessonsDone: [], shieldEvents: [
+      { t: 'warn', b: 'Siber zorbalık filtresi', x: 'Sohbet denemesinde zorbalık kalıbı yakalandı ve engellendi. Zeki öğrenciye adım adım destek verdi, veliye sade uyarı gönderildi.' },
+      { t: 'good', b: 'Güvenilir kaynak önerisi', x: 'Arama sonucu 6 kaynaktan 4 güvenilmez olanlar filtrelendi; sonuçlar güvenilirlik puanına göre sıralandı.' }
+    ],
+    parentFeed: [], weeklyDone: false, lastDay: null, minutes: 6,
+    chatLog: [], online: true, testIdx: 0, testScore: 0,
+    perfectQuiz: false, badgesSeen: [], shieldCount: 2,
+    downloaded: [], viewed: []
+  };
+}
+let S = defaultState();
+const dkey = () => new Date().toISOString().slice(0,10);
+
+function saveState(){
+  try {
+    const s = JSON.parse(JSON.stringify(S));
+    s.downloaded = [...S.downloaded]; s.viewed = [...S.viewed];
+    localStorage.setItem('dya_v2', JSON.stringify(s));
+  } catch(e){}
+}
+function loadState(){
+  try {
+    const raw = localStorage.getItem('dya_v2'); if(!raw) return;
+    const s = JSON.parse(raw);
+    S = Object.assign(defaultState(), s);
+  } catch(e){}
+}
+loadState();
+S.downloaded = (S.downloaded instanceof Set) ? S.downloaded : new Set(S.downloaded || []);
+S.viewed = (S.viewed instanceof Set) ? S.viewed : new Set(S.viewed || []);
+
+/* Streak: consecutive-day visit */
+(function streakCheck(){
+  const today = dkey();
+  if(S.lastDay === today) return;
+  if(S.lastDay){
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    S.streak = (S.lastDay === y.toISOString().slice(0,10)) ? S.streak + 1 : 1;
+  } else S.streak = 1;
+  S.lastDay = today;
+  saveState();
+})();
+
+/* ---------- Badges & levels ---------- */
+const badgeDefs = [
+  { ic: '🌟', n: 'İlk Adım',          cond: s => s.xp >= 10,                                      desc: 'İlk 10 XP topla' },
+  { ic: '🔥', n: '7 Gün Serisi',      cond: s => s.streak >= 7,                                   desc: '7 gün üst üste gel' },
+  { ic: '🍎', n: 'Kesir Ustası',      cond: s => s.lessonsDone.indexOf('Kesirler: Elma Masalı') >= 0, desc: 'Kesir dersini bitir' },
+  { ic: '🧠', n: 'Quiz Serisi',       cond: s => s.quizDone >= 4,                                 desc: '4 quiz tamamla' },
+  { ic: '💯', n: 'Kusursuz',          cond: s => s.perfectQuiz,                                   desc: 'Bir quizde 4/4 yap' },
+  { ic: '🛡️', n: 'Kalkan Kahramanı',  cond: s => (s.shieldCount || 0) >= 3,                       desc: 'Kalkanı 3 kez tetikle' },
+  { ic: '⏱️', n: 'Odak Ustası',       cond: s => s.focusDone >= 3,                                desc: '3 odak seansı bitir' },
+  { ic: '👨‍👩‍👧', n: 'Aile Görevi',   cond: s => s.weeklyDone,                                    desc: 'Haftalık aile görevi' },
+  { ic: '🎓', n: 'Bilge',             cond: s => levelInfo(s.xp).n === 'Bilge',                   desc: '5. seviyeye ulaş' },
+  { ic: '📚', n: 'Kütüphane',         cond: s => s.lessonsDone.length >= 5,                       desc: '5 ders tamamla' }
+];
+function levelInfo(xp){
+  const tiers = [ [0,'Tohum'], [50,'Fidan'], [120,'Ağaç'], [250,'Orman'], [500,'Bilge'] ];
+  let cur = tiers[0], next = null;
+  for(let i = 0; i < tiers.length; i++){ if(xp >= tiers[i][0]) cur = tiers[i]; }
+  for(let i = 0; i < tiers.length; i++){ if(xp < tiers[i][0]){ next = tiers[i]; break; } }
+  return { n: cur[1], base: cur[0], next: next ? next[0] : null };
+}
+function newlyEarnedBadges(){
+  const earned = badgeDefs.filter(b => { try { return b.cond(S); } catch(e){ return false; } });
+  const prev = S.badgesSeen || [];
+  const fresh = earned.filter(b => prev.indexOf(b.n) < 0);
+  S.badgesSeen = earned.map(b => b.n);
+  return fresh;
+}
+function announceBadges(){
+  const nb = newlyEarnedBadges();
+  nb.forEach(b => toast(b.ic + ' Yeni rozet açıldı: ' + b.n + '!'));
+  if(nb.length) saveState();
+}
+
+/* XP-gaining v1 actions wrapped: badge check + persistence */
+const _doDailyBase = doDaily;
+doDaily = function(){ _doDailyBase(); announceBadges(); saveState(); };
+const _weeklyBase = weeklyDone;
+weeklyDone = function(){ _weeklyBase(); announceBadges(); saveState(); };
+
+/* ---------- Lesson body texts ---------- */
+const LESSON_BODY = {
+  mini: {
+    kesir: 'Bir elmayı ikiye böldük mü, her parça yarım olur! 🍎 Elifin elması 4 eşit dilimdi, 2 dilimi yedi. Kalan dilimler: 4 - 2 = 2 dilim. Yani elmanın yarısı kaldı! 🌟',
+    sayi: 'Tavşan 3 havuç buldu, arkadaşı 2 tane getirdi! 🐰 Sepette buluştur: 3 + 2 = 5 havuç! Sayıları birleştirmek toplama demektir. 🎉',
+    sucik: 'Güneş, denizden su damlacıklarını çağırır: "Yukarı gelin!" ☀️ Damlacıklar gökte bulut olur, ağırlaşınca yağmur olarak düşer. Yağmurun serüveni böyle döner! 🌧️',
+    gokkusagi: 'Yağmur bitince güneş çıkar, ışık damlaların içinden geçer! 🌈 Işık 7 renge ayrılır: kırmızı, turuncu, sarı, yeşil, mavi, lacivert, mor. Say bakalım! ✨',
+    nezaket: 'Ekranın ardındaki arkadaşın da kalbi var! 🤝 BÜYÜK HARFLE yazmak bağırmak gibi olur. "Lütfen" ve "Teşekkürler" her yerde geçerlidir. Üzen mesaj gelirse büyüğüne söyle! 💛',
+    parola: 'Parolan bir kale! 🏰 Kalemin anahtarını kimseyle paylaşmazsın; en yakın arkadaşına bile. Uzun parola güçlü kaledir: harfler + sayılar + işaretler! 🔐'
+  },
+  orta: {
+    fotosentez: 'Fotosentez: 6CO₂ + 6H₂O + ışık → C₆H₁₂O₆ + 6O₂ 🌱 Karbondioksit havadan, su köklerden gelir; toprak sadece mineral taşır. Mini deney: güneşteki yaprağın kabarcıkları oksijendir!',
+    ondalik: 'Payda 10\\\'un katına genişlerse kesir ondalık olur: 1/2 = 5/10 = 0.5 💡 Payda büyüdükçe parça küçülür: 1/2 > 1/4. Şimdi 3/4 = 75/100 = ?',
+    harfler: 'Kural: sessiz harfle biten kelimeye sesliyle başlayan ek gelirse "tarihî" biçiminde ayrı yazılır ✍️ İstisna: "-yor" eki hep ayrı yazılır: "geliyor".',
+    taban: 'Üs, tekrar sayısıdır: 2³ = 2·2·2 = 8 🧮 Her sayının 0. kuvveti 1\\\'dir: 5⁰ = 1. Aynı tabanlar çarpılırken üsler toplanır: 3² · 3¹ = 3³.',
+    parola: 'Şifreli cümle tekniği: "Oklumda3kedi!koşar" 🔐 Kural: 12+ karakter, doğum tarihi yok, her hesapta farklı, kimseyle paylaşılmaz.',
+    kaynak: 'Kaynak sorgulama üç soru: 1) Kim söylüyor? 2) Kanıt nerede? 3) Başka kaynak ne diyor? 🔍 Resmi kurum (MEB, TÜİK) > ansiklopedi > blog > anonim paylaşım.'
+  },
+  lise: {
+    denklem: 'İki kare farkı: x² - 9 = (x-3)(x+3) → x = ±3 📐 Genel yol: Δ = b² - 4ac. Burada Δ = 36 > 0 → iki gerçek kök. Sınav ipucu: ± işaretini unutma; işaret hataları en sık kayıptır.',
+    mitoz: 'Mitoz: 2n → 2n, vücut hücreleri, büyüme/onarım. Mayoz: 2n → n, üreme hücreleri, çeşitlilik 🧬 Krossing-over yalnız mayozda — soru kökünü buradan ayıklarsan şıklar hızla elenir.',
+    newton: 'Newton I (eylemsizlik): net kuvvet 0 ise cisim dengede. Newton II: F = m·a. Newton III: her etkiye eşit ve zıt tepki ⚛️ Serbest cisim diyagramı: tüm kuvvetleri okla çiz, eksende bileşke al.',
+    mol: '1 mol = 6.02·10²³ tanecik (Avogadro). n = m/M 🧪 H₂O: M = 18 g/mol → 36 g su = 2 mol. Gazlarda STP\\\'de 1 mol = 22.4 L. Stokiyometri: mol oranı üzerinden çöz.',
+    kaygi: 'Kaygı, hazırlığın sinyalidir 🧠 4-7-8 nefes (4 sn al, 7 tut, 8 ver) × 3 tur → zihinsel yeniden çerçeveleme → 5 dk genel bakış planı. Haftada 3 odak seansı + mini testler.',
+    kariyer: 'Kariyer üç katman: ilgi alanı haritası → yetkinlik envanteri → somut yol 🧭 SMART hedef: Spesifik, Ölçülebilir, Ulaşılabilir, İlgili, Zamanlı. Örnek: "Bu ay 60 matematik sorusu, haftada 1 deneme sınavı."'
+  }
+};
+
+/* ---------- Lesson player + quiz engine (overrides v1 playVideo) ---------- */
+let quizState = null;
+
+function playVideo(title){
+  const list = LESSONS[S.mode] || [];
+  const idx = list.findIndex(l => l.t === title);
+  if(idx < 0) return;
+  const L = list[idx];
+  const body = (LESSON_BODY[S.mode] && LESSON_BODY[S.mode][L.quiz]) || 'Bu ünitenin anlatımı yükleniyor…';
+  const done = S.lessonsDone.indexOf(title) >= 0;
+  const canPlay = S.online || S.downloaded.has(idx);
+  openSheet(L.icon + ' ' + title, L.u + ' · ' + L.m,
+    '<div class="sheet-item ' + (canPlay ? 'good' : 'bad') + '"><b>' +
+      (S.online ? '▶ Oynatılıyor (akış + önbelleğe alındı)'
+       : canPlay ? '✈️ Offline oynatılıyor — indirilmiş paketten ✓'
+       : 'Bu paket indirilmemiş — çevrimiçinde indir') + '</b>' +
+      esc(body) + '</div>' +
+    '<div class="sheet-item"><b>🔊 Sesli anlatım + altyazı</b>Okuma gücü düşük öğrenciler için ses varsayılandır; altyazı eşlik eder. ' +
+      (S.mode === 'mini' ? 'Mini Zeki masal tonunda anlatıyor.' : S.mode === 'orta' ? 'Zeki mini deneylerle somutlaştırıyor.' : 'Bilge Zeki strateji diliyle özetliyor.') + '</div>' +
+    '<div class="sheet-item good"><b>🎬 Maskotlu animasyon</b>Zeki bu konuyu yaş grubuna uygun formda anlatıyor: ' +
+      (S.mode === 'mini' ? 'masal + oyun' : S.mode === 'orta' ? 'animasyon + mini deney' : 'kısa özet + strateji') + '</div>' +
+    (canPlay
+      ? '<button class="primary-btn full" style="margin-top:10px" data-qz="' + esc(L.quiz) + '" data-qti="' + esc(title) + '" onclick="startQuizAttr(this)">' + (done ? '📚 Quiz Tekrar (pekiştir)' : '✍️ Derse Göre Quiz Çöz') + '</button>'
+      : '<div class="sheet-item warn"><b>İpucu</b>Çevrimiçi olduğunda Dersler sekmesinden bu paketi indir; sonra offline izleyebilirsin.</div>')
+  );
+  if(!S.viewed.has(title)) S.viewed.add(title);
+}
+function startQuizAttr(btn){ startQuiz(btn.getAttribute('data-qz'), btn.getAttribute('data-qti')); }
+function startQuiz(qkey, title){
+  if(!QUIZ[qkey]) return;
+  quizState = { key: qkey, title: title, idx: 0, right: 0, wrong: [] };
+  renderQuiz();
+}
+function renderQuiz(){
+  const qs = QUIZ[quizState.key], q = qs[quizState.idx];
+  $('modal-host').innerHTML =
+    '<div class="modal"><div class="sheet">' +
+    '<button class="close-x" onclick="closeSheet()">✕</button>' +
+    '<h3>✍️ ' + esc(quizState.title) + '</h3><div class="sub">Quiz · Soru ' + (quizState.idx + 1) + ' / ' + qs.length + '</div>' +
+    '<div class="meter" style="margin-bottom:12px"><i style="width:' + Math.round(quizState.idx / qs.length * 100) + '%"></i></div>' +
+    '<div class="sheet-item"><b>' + esc(q.q) + '</b></div>' +
+    q.a.map((opt, i) => '<button class="pill-btn full" style="margin-top:6px;text-align:left" data-opt="' + i + '" onclick="answerQuizAttr(this)">' + esc(opt) + '</button>').join('') +
+    '</div></div>';
+}
+function answerQuizAttr(btn){ answerQuiz(+btn.getAttribute('data-opt')); }
+function answerQuiz(i){
+  const qs = QUIZ[quizState.key], q = qs[quizState.idx];
+  if(q.c === i) quizState.right++; else quizState.wrong.push(q.q);
+  quizState.idx++;
+  if(quizState.idx < qs.length) return renderQuiz();
+  finishQuiz();
+}
+function finishQuiz(){
+  const qs = QUIZ[quizState.key];
+  const gain = quizState.right * 8;
+  const perfect = quizState.right === qs.length;
+  S.quizDone++; S.quizRight += quizState.right; S.xp += gain;
+  if(perfect) S.perfectQuiz = true;
+  const firstTime = S.lessonsDone.indexOf(quizState.title) < 0;
+  if(firstTime) S.lessonsDone.push(quizState.title);
+  if(!S.parentFeed) S.parentFeed = [];
+  S.parentFeed.unshift({ t: 'good', b: 'Quiz tamamlandı: ' + quizState.title, x: quizState.right + '/' + qs.length + ' doğru · +' + gain + ' XP', d: dkey() });
+  const newBadges = newlyEarnedBadges();
+  saveState();
+  const wrongs = quizState.wrong.length
+    ? '<div class="sheet-item warn"><b>🔁 Tekrar edilecek konular</b>' + quizState.wrong.map(w => esc(w)).join('<br>') + '</div>'
+    : '';
+  $('modal-host').innerHTML =
+    '<div class="modal"><div class="sheet">' +
+    '<h3>' + (perfect ? '🏆 Kusursuz!' : '✅ Quiz Tamamlandı') + '</h3>' +
+    '<div class="sub">' + esc(quizState.title) + ' · ' + quizState.right + '/' + qs.length + ' doğru</div>' +
+    '<div class="sheet-item good"><b>+' + gain + ' XP</b>' + (firstTime ? 'Ders ilk kez tamamlandı; ilerleme kaydedildi ✓' : 'Pekiştirme tekrarı yapıldı ✓') + '</div>' +
+    (newBadges.length ? '<div class="sheet-item good"><b>' + newBadges.map(b => b.ic + ' ' + b.n).join(' · ') + '</b>Yeni rozet açıldı! 🎉</div>' : '') +
+    wrongs +
+    '<button class="primary-btn full" style="margin-top:10px" onclick="closeSheet();renderTab(currentTab())">Devam Et →</button>' +
+    '</div></div>';
+  toast('+' + gain + ' XP · Quiz tamamlandı ✓');
+}
+
+/* ---------- Zeki engine v2 (shield + arithmetic + intent + tone) ---------- */
+function shieldScan(text){
+  const t = (text || '').toLowerCase();
+  const bully = ['aptal', 'salak', 'geri zekalı', 'kimse seni sevmiyor', 'kimse seninle konuşmak', 'şerefsiz'];
+  const risk  = ['şifremi', 'şifrem', 'parolamı', 'parolam', 'adresimi', 'okul adımı', 'telefon numaramı'];
+  const misinfo = ['herkes öyle diyor', 'kimse bilmiyor', 'kesin doğrudur', 'herkes biliyor'];
+  if(risk.some(k => t.indexOf(k) >= 0)) return { v: 'GÜVENLİK', detail: 'Kişisel bilgi paylaşımı riski! Zeki: "Şifre, adres, telefon numarası KİMSEYLE paylaşılmaz — en yakın arkadaşınla bile." Konu "Güvenli Parola" dersine yönlendirildi.' };
+  if(bully.some(k => t.indexOf(k) >= 0)) return { v: 'ZORBALIK', detail: 'Zorbalık kalıbı algılandı. Zeki: "Bu mesajlar senin değerini göstermez. 1) Yanıt verme, 2) Ekran görüntüsü al, 3) Engelle, 4) Güven büyüğüne bildir." Veliye sade uyarı gönderildi.' };
+  if(misinfo.some(k => t.indexOf(k) >= 0)) return { v: 'DEZENFORMASYON', detail: 'Kanıtsız genelleme. Zeki: "Herkes diyor yeterli değil. Kaynağı sorgula: kim söylüyor, kanıt nerede? Kaynağı Sorgula dersine bir bak."' };
+  return null;
+}
+
+function zekiReply(text){
+  const t = (text || '').toLowerCase();
+  const m = S.mode;
+  const pack = KB[m];
+  const pick = k => (pack && pack[k]) ? pack[k] : (pack ? pack.default : { q: '…', a: '…' });
+
+  const hit = shieldScan(t);
+  if(hit){
+    S.shieldCount = (S.shieldCount || 0) + 1;
+    if(!S.shieldEvents) S.shieldEvents = [];
+    S.shieldEvents.unshift({ t: 'warn', b: 'Kalkan: ' + hit.v, x: hit.detail, d: dkey() });
+    if(!S.parentFeed) S.parentFeed = [];
+    S.parentFeed.unshift({ t: 'warn', b: 'Kalkan uyarısı — ' + hit.v, x: hit.detail.replace(/Zeki: /g, ''), d: dkey() });
+    saveState();
+    return { main: '🛡️ Dijital Kalkan devrede!\n' + hit.detail, guide: 'Bu değerlendirme cihaz içinde yapıldı; sohbet içeriği hiçbir sunucuya gönderilmedi.', shield: true };
+  }
+
+  const ar = ZEKE.arith(t);
+  if(ar && (t.indexOf('kaç') >= 0 || t.indexOf('topla') >= 0 || t.indexOf('çarp') >= 0 || /[=?]/.test(t))){
+    if(m === 'mini') return { main: 'Sayalım mı? ' + ar.a + ' elma var, ' + ar.b + ' elma daha geldi! 🍎 ' + ar.a + ' + ' + ar.b + ' = ' + ar.r + '. Sepette toplam ' + ar.r + ' elma! 🎉', guide: 'Şimdi sen dene: 4 + 2 kaç eder? Parmaklarınla sayabilirsin!' };
+    if(m === 'orta') return { main: ar.a + ' ' + (ar.op === '+' ? '+' : ar.op === '-' ? '−' : '×') + ' ' + ar.b + ' = ' + ar.r + ' — Adımlar: 1) Birlikleri işle. 2) Basamakları kontrol et. 3) Tahmininle karşılaştır.', guide: 'Neden böyle? Tersine sor: ' + ar.r + ' sayısını hangi iki sayının toplamı olarak yazabilirsin?' };
+    return { main: ar.a + (ar.op === '+' ? ' + ' : ar.op === '-' ? ' − ' : ' × ') + ar.b + ' = ' + ar.r + ' — Test stratejisi: şıklara uyumlu tahmin; büyük sayıları yuvarla, sonucun mertebesini kontrol et.', guide: 'Adımlar: 1) İşlem sırası. 2) Mertebe tahmini. 3) Tam çözüm. Bu tip sorularda süre hedefi: 40 sn.' };
+  }
+
+  if(t.indexOf('nasıl çalışıyorsun') >= 0 || t.indexOf('modelin ne') >= 0 || t.indexOf('internet gerekiyor') >= 0 || t.indexOf('offline') >= 0){
+    return { main: 'Ben çift modda çalışırım 🧠 İnternet varsa bulut modeli, yoksa cihaz içindeki hafif model devreye girer. Şu an ' + (S.online ? 'çevrimiçi moddayım; ders paketleri arka planda önbelleğe alınıyor.' : 'UÇAK MODUNdayım ve tamamen cihaz üzerinde çalışıyorum — internet olmadan da cevap veririm!'), guide: 'Uçak modu düğmesine basıp deneyebilirsin: kapat-aç yap, cevaplarım kesilmez.' };
+  }
+  if(t.indexOf('rozet') >= 0 || t.indexOf('xp') >= 0){
+    const li = levelInfo(S.xp);
+    return { main: 'Şu an ' + S.xp + ' XP topladın; seviyen: ' + li.n + (li.next ? ' (' + (li.next - S.xp) + ' XP sonra bir üst seviye)' : '') + ' 🏅 Rozet sekmesinde ' + S.streak + ' günlük serin var!', guide: 'XP kazanma yolları: günlük görev, quiz başına doğru başına +8, odak seansı (+40), aile görevi (+20).' };
+  }
+  if(t.indexOf('uyar') >= 0 || t.indexOf('dinlen') >= 0 || t.indexOf('yeter') >= 0){
+    return { main: 'Yeter, dinlen! 💚 Sürekli çalışmak beyni yorar. Pomodoro: 25 dk odak + 5 dk mola. Ekran süresi dengesi benim için de geçerli — bağımlılık değil özerklik tasarlandım.', guide: 'Hadi bir odak seansı başlat: Profil → Odak Seansı. Seans bitince +40 XP!' };
+  }
+
+  const KEYS = {
+    kesir: ['kesir', 'ondalık', 'yarım', 'çeyrek'], toplama: ['topla', 'toplama', 'havuç', 'ekle'], gunes: ['güneş', 'gökkuşağı', 'yağmur', 'renk'],
+    fotosentez: ['fotosentez', 'bitki', 'yaprak', 'klorofil'], harfler: ['harf', 'yazım', 'tarihî', 'ek fiil'], taban: ['üs', 'taban', 'kuvvet'],
+    kaynak: ['kaynak', 'güvenilir', 'haber', 'doğrula'], denklem: ['denklem', 'kök', 'diskriminant'], mitoz: ['mitoz', 'mayoz', 'hücre', 'kromozom'],
+    newton: ['newton', 'kuvvet', 'ivme', 'hareket'], mol: ['mol', 'avogadro', 'stokiyometri'], kaygi: ['kaygı', 'stres', 'sınav kaygısı', 'heyecan'],
+    kariyer: ['kariyer', 'meslek', 'hedef', 'üniversite'], parola: ['parola', 'şifre', 'güvenli'], nezaket: ['nazik', 'nezaket', 'mesaj']
+  };
+  for(const k in KEYS){
+    if(KEYS[k].some(w => t.indexOf(w) >= 0)){
+      const node = pick(k);
+      return { main: node.q, guide: node.a };
+    }
+  }
+  const d = pick('default');
+  return { main: d.q, guide: d.a };
+}
+
+function sendChat(txt){
+  const input = $('chat-in');
+  const val = (txt || (input ? input.value : '')).trim();
+  if(!val) return;
+  if(input) input.value = '';
+  S.chatLog.push({ who: 'user', text: val });
+  if(S.chatLog.length > 60) S.chatLog = S.chatLog.slice(-60);
+  const log = $('chat-log');
+  if(log){
+    log.insertAdjacentHTML('beforeend', '<div class="msg bot" id="typing"><span class="typing"><i></i><i></i><i></i></span></div>');
+    scrollChat();
+  }
+  setTimeout(() => {
+    const ty = $('typing');
+    const r = zekiReply(val);
+    S.chatLog.push({ who: 'bot', text: r.main, src: 'Zeki · ' + (S.online ? 'offline-öncelikli hibrit model' : 'yerel quantize model (offline)') });
+    S.chatLog.push({ who: 'bot', text: r.guide, src: r.shield ? 'Dijital Kalkan · pedagojik müdahale' : 'Pedagojik kural: cevap doğrudan verilmez, adım adım yol gösterilir' });
+    if(ty) ty.remove();
+    drawChat(); scrollChat();
+    S.xp += 2; saveState();
+  }, 500);
+}
+
+/* ---------- Tab renderers (same names as v1 → override) ---------- */
+function tabZeki(){
+  const m = MODES[S.mode];
+  const sugg = {
+    mini: ['kesir masalını anlat', '3+4 kaç eder?', 'gökkuşağı nasıl olur'],
+    orta: ['kesirleri anlat', 'fotosentez neden önemli', '2³ kaç eder?'],
+    lise: ['denklem stratejisi', 'sınav kaygısı planı', 'kariyer planı çıkar']
+  }[S.mode];
+  let h = '<div class="banner ' + (S.online ? 'good' : 'warn') + '">' + (S.online
+    ? '<span>💡</span><span><b>' + m.name + ' hazır.</b> Hibrit mimari: internet varsa bulut modeli, yoksa cihaz içi hafif model. Cevap verilmez, adım adım yol gösterilir.</span>'
+    : '<span>✈️</span><span><b>Uçak Modu:</b> Zeki cihazdaki yerel modelle cevap veriyor — internet gerekmiyor.</span>') + '</div>';
+  h += '<div class="sugg">' + sugg.map(s => '<button data-say="' + esc(s) + '" onclick="sayAttr(this)">' + esc(s) + '</button>').join('') + '</div>';
+  h += '<div class="chat-log" id="chat-log"></div>';
+  h += '<div class="chat-input"><input id="chat-in" placeholder="Sorunu Zekiye yaz…"><button onclick="sendChat()">➤</button></div>';
+  if(S.chatLog.length === 0) S.chatLog.push({ who: 'bot', text: m.greet, src: null });
+  return h;
+}
+function sayAttr(btn){ sendChat(btn.getAttribute('data-say')); }
+
+function openShield(){
+  const demo = SHIELD_DEMO.map(e =>
+    '<div class="sheet-item ' + (e.verdict === 'ZORBALIK' ? 'bad' : e.verdict === 'TEMİZ' ? 'good' : 'warn') + '"><b>' +
+      (e.verdict === 'ZORBALIK' ? '⚠️' : e.verdict === 'TEMİZ' ? '✅' : 'ℹ️') + ' Test: "' + esc(e.chat) + '" → ' + e.verdict + '</b>' + esc(e.detail) + '</div>').join('');
+  const live = (S.shieldEvents || []).map(e =>
+    '<div class="sheet-item ' + e.t + '"><b>' + (e.t === 'warn' ? '⚠️' : e.t === 'good' ? '✅' : 'ℹ️') + ' ' + esc(e.b) + (e.d ? ' <span class="small muted">· ' + e.d + '</span>' : '') + '</b>' + esc(e.x) + '</div>').join('');
+  openSheet('🛡️ Dijital Kalkan', 'Siber zorbalık tespiti · güvenilir kaynak sıralaması · dezenformasyon uyarısı · odak modu',
+    '<div class="sheet-item good"><b>✅ Ekran süresi dengesi</b>"Yeter, dinlen!" uyarısı: uygulama kendi kullanımını da sınırlandırır; bağımlılık değil özerklik tasarlanır. Bu oturumda ' + Math.max(1, Math.round(S.minutes || 6)) + ' dk uygulama kullanımı kaydedildi.</div>' +
+    (live ? '<h4 style="margin:10px 0 6px">Canlı olay kaydı</h4>' + live : '<div class="sheet-item"><b>ℹ️ Canlı olay kaydı</b>Sohbette kalkan tetiklenince burada kayıt oluşur. Sohbet sekmesinde "herkes öyle diyor" gibi bir cümle deneyebilirsin.</div>') +
+    '<h4 style="margin:10px 0 6px">Tespit senaryoları (test paketi)</h4>' + demo);
+}
+
+function openParent(){
+  const li = levelInfo(S.xp);
+  const feed = (S.parentFeed || []);
+  const live = feed.slice(0, 8).map(e =>
+    '<div class="sheet-item ' + e.t + '"><b>' + (e.t === 'warn' ? '⚠️' : '✅') + ' ' + esc(e.b) + (e.d ? ' <span class="small muted">· ' + e.d + '</span>' : '') + '</b>' + esc(e.x) + '</div>').join('');
+  const weekly = {
+    mini: '"Bu hafta çocuğunuzla 20 dakika birlikte kesir masalını izleyin ve elmayla bölme yapın."',
+    orta: '"Bu hafta çocuğunuzun 2 odak seansını sesli saymadan tamamlamasını izleyin ve sonunda ne öğrendiğini size anlatmasını isteyin."',
+    lise: '"Bu hafta çocuğunuzla SMART hedefini birlikte gözden geçirin: ölçülebilir mi, zamanlı mı?"'
+  }[S.mode];
+  openSheet('👨‍👩‍👧 Ebeveyn Mikro-Rehberi', 'Teknik terim yok · haftada tek öneri · sade uyarılar',
+    '<div class="sheet-item"><b>📊 Haftalık özet</b>' + S.lessonsDone.length + ' ders tamamlandı · ' + S.quizDone + ' quiz (' + S.quizRight + ' doğru) · ' + S.focusDone + ' odak seansı · seviye: ' + li.n + ' (' + S.xp + ' XP) · ' + S.streak + ' günlük seri.</div>' +
+    '<div class="sheet-item good"><b>📅 Haftalık öneri (tek cümle)</b>' + weekly + '</div>' +
+    (live ? live : '<div class="sheet-item warn"><b>⚠️ Veli uyarısı — sade dil</b>Çocuğunuzun sohbetinde kalkan tetiklenirse burada sade bir uyarı görünür: ne oldu, Zeki ne yaptı, evde nasıl konuşulur. Henüz olay yok; sohbet sekmesinde test edilebilir.</div>') +
+    '<div class="sheet-item"><b>🔐 Veri güvencesi</b>Kişisel veriler anonimleştirilir; reklam ve veri satışı yoktur. ' + (S.mode === 'lise' ? 'Lise grubunda genç kullanıcıya veri rıza kontrolü verilir (KVKK).' : 'Ebeveyn onayı olmadan dışa veri gönderilmez (KVKK).') + '</div>');
+}
+
+function tabRozet(){
+  const li = levelInfo(S.xp);
+  const pct = li.next ? Math.round((S.xp - li.base) / (li.next - li.base) * 100) : 100;
+  const badges = badgeDefs.map(b => {
+    let ok = false; try { ok = b.cond(S); } catch(e){}
+    return '<div class="badge ' + (ok ? '' : 'locked') + '"><div class="ic">' + b.ic + '</div><b>' + b.n + '</b><span class="small muted">' + b.desc + '</span></div>';
+  }).join('');
+  const earnedCount = badgeDefs.filter(b => { try { return b.cond(S); } catch(e){ return false; } }).length;
+  return '<div class="card"><div class="row"><div class="stat"><b>' + S.xp + '</b><span>XP</span></div>'
+    + '<div class="stat"><b>' + S.streak + '</b><span>Gün Seri</span></div>'
+    + '<div class="stat"><b>' + S.focusDone + '</b><span>Odak</span></div></div>'
+    + '<p style="margin-top:10px"><b>Seviye: ' + li.n + '</b>' + (li.next ? ' · sonraki seviyeye ' + (li.next - S.xp) + ' XP' : ' · zirve!') + '</p>'
+    + '<div class="meter" style="margin-top:6px"><i style="width:' + pct + '%"></i></div></div>'
+    + '<div class="card"><h4>🏅 Rozetler (' + earnedCount + '/' + badgeDefs.length + ')</h4><div class="badges">' + badges + '</div></div>'
+    + '<div class="card"><h4>📈 Ders İlerlemesi</h4><p>' + S.lessonsDone.length + ' / ' + (LESSONS[S.mode] || []).length + ' ders bu modda tamamlandı</p>'
+    + '<div class="meter" style="margin-top:8px"><i style="width:' + Math.round(S.lessonsDone.length / Math.max(1, (LESSONS[S.mode] || []).length) * 100) + '%"></i></div></div>';
+}
+
+function tabDersler(){
+  let h = '<div class="banner ' + (S.online ? 'info' : 'warn') + '">' + (S.online
+    ? '<span>⬇️</span><span>Ders paketlerini indir, internet olmadan da izle. Videolar cihaza önbelleğe alınır.</span>'
+    : '<span>✈️</span><span>Uçak modu: yalnızca <b>indirilmiş</b> paketler oynatılabilir; Zeki yine cevap verir.</span>') + '</div>';
+  (LESSONS[S.mode] || []).forEach((L, i) => {
+    const done = S.downloaded.has(i);
+    const learned = S.lessonsDone.indexOf(L.t) >= 0;
+    h += '<div class="card"><div class="lesson"><div class="thumb">' + L.icon + '</div>'
+      + '<div class="lt"><b>' + esc(L.t) + (learned ? ' ✅' : '') + '</b><span>' + esc(L.u) + ' · ' + L.m + '</span></div>'
+      + '<button class="dl ' + (done ? 'done' : '') + '" onclick="toggleDl(' + i + ')">' + (done ? '✓ İndirildi' : 'İndir') + '</button></div>'
+      + '<button class="pill-btn full" style="margin-top:10px" data-lt="' + esc(L.t) + '" onclick="playVideoAttr(this)">▶ Dersi Aç (anlatım + quiz)</button></div>';
+  });
+  h += '<div class="card"><h4>🌟 Zeki ile Yolculuk (Gelişim Serisi)</h4>';
+  (GROWTH[S.mode] || []).forEach(g => {
+    h += '<div class="sheet-item"><b>' + g.icon + ' ' + esc(g.t) + '</b>' + esc(g.body) + '</div>';
+  });
+  h += '</div>';
+  h += '<div class="card"><h4>📺 Derse Yansıt</h4><p>İnternet olmayan okul ortamında sınıf içi gösterim için yan yana mod.</p>'
+    + '<button class="pill-btn full" style="margin-top:10px" data-msg="Derse Yansıt modu: TV/Projektör bağlantısı simüle edildi ✓" onclick="toast(this.dataset.msg)">Projektöre Bağlan</button></div>';
+  return h;
+}
+function playVideoAttr(btn){ playVideo(btn.getAttribute('data-lt')); }
+
+function tabBugun(){
+  const m = MODES[S.mode];
+  const taskBy = { mini: '🍎 Kesirler masalını dinle ve quizini çöz', orta: '🔬 Fotosentez mini deneyini izle (30 XP)', lise: '⏱️ 25 dk odak seansı başlat (40 XP)' };
+  const doneToday = S.lessonsDone.length > 0 || S.quizDone > 0 || S.focusDone > 0;
+  const list = LESSONS[S.mode] || [];
+  const nextLesson = list.find(l => S.lessonsDone.indexOf(l.t) < 0) || list[0];
+  return '<div class="banner ' + (S.online ? 'good' : 'warn') + '">' +
+    (S.online
+      ? '<span>🛜</span><span><b>Çevrimiçi:</b> Yeni ders paketleri arka planda önbelleğe alınıyor. Uçak modunda bile her şey çalışmaya devam eder.</span>'
+      : '<span>✈️</span><span><b>Uçak Modu açık:</b> İnternet yok! Zeki yerel model ve önbellekteki ders paketleriyle çalışmaya devam ediyor.</span>') + '</div>'
+    + '<div class="card"><div class="row"><div style="font-size:34px">' + m.face + '</div>'
+    + '<div><b>' + m.greet + '</b><div class="small muted">Seri: ' + S.streak + ' gün · Seviye: ' + levelInfo(S.xp).n + ' · ' + S.xp + ' XP</div></div></div></div>'
+    + '<div class="card"><h4>🎯 Günün Görevi</h4><p>' + taskBy[S.mode] + '</p>'
+    + (doneToday
+        ? '<div class="sheet-item good"><b>✓ Bugün çalışıldı</b>Toplam ' + S.quizDone + ' quiz · ' + S.focusDone + ' odak seansı kayıtlı. Yarın serin büyümeye devam edecek!</div>'
+        : '<button class="primary-btn full" style="margin-top:10px" data-lt="' + esc(nextLesson.t) + '" onclick="goLessonAttr(this)">Hemen Başla →</button>')
+    + '</div>'
+    + '<div class="card"><h4>📖 Sıradaki Ders</h4><div class="lesson"><div class="thumb">' + nextLesson.icon + '</div>'
+    + '<div class="lt"><b>' + esc(nextLesson.t) + '</b><span>' + esc(nextLesson.u) + ' · ' + nextLesson.m + '</span></div></div>'
+    + '<button class="pill-btn full" style="margin-top:10px" data-lt="' + esc(nextLesson.t) + '" onclick="goLessonAttr(this)">Derse Git ▶</button></div>'
+    + '<div class="card"><h4>👨‍👩‍👧 Haftalık Aile Görevi</h4><p>Bu hafta: "Ekransız 1 saat: ailece masa oyunu oynayın ve Zekiye anlatın."</p>'
+    + '<button class="pill-btn full" style="margin-top:10px" onclick="weeklyDone()">' + (S.weeklyDone ? '✓ Tamamlandı' : 'Tamamlandı olarak işaretle') + '</button></div>';
+}
+function goLessonAttr(btn){
+  switchTab('dersler');
+  setTimeout(() => playVideo(btn.getAttribute('data-lt')), 60);
+}
+
+function tabProfil(){
+  const m = MODES[S.mode];
+  const li = levelInfo(S.xp);
+  return '<div class="card"><div class="row"><div style="font-size:40px">' + m.face + '</div>'
+    + '<div><b>' + m.name + ' Modu</b><div class="small muted">' + m.sub + '</div></div></div>'
+    + '<p style="margin-top:8px">Seviye tespit sonucu uygulanıyor; içerik zorluğu otomatik ayarlanır. Seviyen: ' + li.n + '.</p></div>'
+    + '<div class="card"><h4>📊 Kayıtlı İlerleme (localStorage)</h4>'
+    + '<div class="sheet-item"><b>' + S.xp + ' XP · Seviye ' + li.n + '</b>' + S.lessonsDone.length + ' ders · ' + S.quizDone + ' quiz · ' + S.quizRight + ' doğru</div>'
+    + '<div class="sheet-item"><b>' + S.streak + ' gün seri · ' + S.focusDone + ' odak seansı</b>Son aktif gün: ' + (S.lastDay || '—') + '</div>'
+    + '<button class="pill-btn full" style="margin-top:10px;background:#fee2e2;border-color:#fecaca" onclick="resetProgress()">🗑️ İlerlemeyi Sıfırla</button></div>'
+    + '<div class="card"><h4>🔒 Odak Modu Ayarları</h4><p>Pomodoro seansları sırasında dağıtıcı bildirimler susturulur; uygulama kendi kullanımını da sınırlandırır — "Yeter, dinlen!" uyarısı.</p>'
+    + '<button class="pill-btn full" style="margin-top:10px" onclick="startFocus()">Odak Seansı Başlat (25 dk)</button></div>'
+    + '<div class="card"><h4>👥 Ebeveyn Bağlantısı</h4><p>Haftalık tek cümlelik öneriler ve sade uyarılar veli paneline gider. Reklam yok, veri satışı yok; kişisel veriler anonimleştirilir (KVKK uyumlu).</p>'
+    + '<button class="pill-btn full" style="margin-top:10px" onclick="openParent()">Ebeveyn Panelini Aç</button></div>'
+    + '<div class="card"><h4>🔄 Mod Değiştir</h4><div class="row" style="gap:8px;flex-wrap:wrap">'
+    + Object.keys(MODES).map(k => '<button class="pill-btn" data-mode="' + k + '" onclick="switchModeAttr(this)">' + MODES[k].face + ' ' + MODES[k].name + '</button>').join('')
+    + '</div></div>'
+    + '<div class="card"><h4>ℹ️ Hakkında</h4><p>Dijital Yol Arkadaşım — Eğitim Eşitliğinde Yapay Zeka Destekli, Çevrimdışı Çalışabilen Mobil Öğrenme Ekosistemi. Bu tam sürüm %100 cihaz üzerinde çalışır; ilerlemen tarayıcıda kalıcı olarak saklanır.</p></div>';
+}
+function switchModeAttr(btn){ switchMode(btn.getAttribute('data-mode')); }
+function resetProgress(){
+  S = defaultState();
+  S.downloaded = new Set(); S.viewed = new Set();
+  saveState();
+  toast('🗑️ İlerleme sıfırlandı · yeni başlangıç!');
+  renderTab(currentTab());
+}
+
+/* ---------- renderTab override: same dispatch + chat input binding ---------- */
+const TAB_FN = { bugun: tabBugun, dersler: tabDersler, zeki: tabZeki, rozet: tabRozet, profil: tabProfil };
+renderTab = function(t){
+  const host = $('page-host');
+  const fn = TAB_FN[t] || tabBugun;
+  host.innerHTML = fn();
+  if(t === 'zeki'){
+    scrollChat();
+    const inp = $('chat-in');
+    if(inp) inp.addEventListener('keydown', e => { if(e.key === 'Enter') sendChat(); });
+  }
+};
+
+/* ---------- Focus wrapper: parent feed + badges ---------- */
+const _beginFocusBase = beginFocus;
+beginFocus = function(){
+  const wasFocus = S.focusDone;
+  _beginFocusBase();
+  let ticks = 0;
+  const iv = setInterval(() => {
+    ticks++;
+    if(S.focusDone > wasFocus){
+      clearInterval(iv);
+      if(!S.parentFeed) S.parentFeed = [];
+      S.parentFeed.unshift({ t: 'good', b: 'Odak seansı tamamlandı', x: '25 dakika kesintisiz odak · +40 XP', d: dkey() });
+      announceBadges();
+      saveState();
+    }
+    if(ticks > 400) clearInterval(iv);
+  }, 800);
+};
+
+/* ================= FLOW v2 ================= */
+/* Resume flow: if saved state has a mode, skip mode-select + level test. */
+
+function chooseMode(m){
+  S.mode = m; S.testIdx = 0; S.testScore = 0;
+  $('welcome').classList.add('hidden');
+  $('test').classList.remove('hidden');
+  renderTest();
+}
+
+function renderTest(){
+  const qs = TESTS[S.mode], q = qs[S.testIdx];
+  $('test-step').textContent = (S.testIdx+1) + ' / ' + qs.length;
+  $('test-bar').style.width = ((S.testIdx+1)/qs.length*100) + '%';
+  let h = '<div class="test-q">' + esc(q.q) + '</div>';
+  q.a.forEach((opt, i) => {
+    h += '<button class="opt" onclick="answerTest(' + i + ')">' + esc(opt) + '</button>';
+  });
+  $('test-body').innerHTML = h;
+}
+
+function answerTest(i){
+  const qs = TESTS[S.mode];
+  if(qs[S.testIdx].c === i) S.testScore++;
+  S.testIdx++;
+  if(S.testIdx < qs.length){ renderTest(); return; }
+  const lv = S.testScore <= 1 ? 'Temel' : (S.testScore <= 3 ? 'Orta' : 'İleri');
+  $('test-step').textContent = 'Bitti';
+  $('test-bar').style.width = '100%';
+  $('test-body').innerHTML =
+    '<div class="test-result"><div class="big">' + MODES[S.mode].face + '</div>' +
+    '<h3>Seviyen: ' + lv + '</h3>' +
+    '<p>5 soruda ' + S.testScore + ' doğru. Zeki artık seviyene göre anlatacak; ' +
+    'zorlandığın yerde bir adım geri, öğrendiğin zaman bir adım ileri gidecek.</p>' +
+    '<button class="cta" onclick="finishTest()">Uygulamaya Gir →</button></div>';
+}
+
+function finishTest(){
+  $('test').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  const m = MODES[S.mode];
+  $('tb-ava').textContent = m.face;
+  $('tb-title').textContent = 'Dijital Yol Arkadaşım';
+  $('tb-sub').textContent = m.sub;
+  S.chatLog = [];
+  renderTab('bugun');
+  toast(m.name + ' modu başlatıldı · Offline model yüklendi ✓');
+  saveState();
+}
+
+/* Auto-resume: returning user with a saved mode enters the app directly */
+(function resumeFlow(){
+  if(S.mode && MODES[S.mode]){
+    const m = MODES[S.mode];
+    $('welcome').classList.add('hidden');
+    $('test').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('tb-ava').textContent = m.face;
+    $('tb-title').textContent = 'Dijital Yol Arkadaşım';
+    $('tb-sub').textContent = m.sub;
+    if(S.chatLog.length === 0) S.chatLog.push({ who: 'bot', text: m.greet, src: null });
+    renderTab('bugun');
+    toast('Hoş geldin! Kaldığın yerden devam: ' + S.xp + ' XP · ' + S.streak + ' günlük seri ✓');
+  }
+})();
+
+</script>
+</body>
+</html>
